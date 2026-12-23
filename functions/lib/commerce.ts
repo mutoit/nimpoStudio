@@ -460,7 +460,12 @@ export async function upsertOrder(
   order: CommerceOrder,
 ): Promise<CommerceOrder[]> {
   const list = await listOrders(bucket);
-  const next = list.filter((o) => o.id !== order.id && o.stripeSessionId !== order.stripeSessionId);
+  // Los pedidos sin Stripe (Founder) no tienen sesión: solo se comparan por id.
+  const next = list.filter(
+    (o) =>
+      o.id !== order.id &&
+      !(order.stripeSessionId && o.stripeSessionId === order.stripeSessionId),
+  );
   next.unshift(order);
   await writeJsonArray(bucket, ORDERS_KEY, next);
   return next;

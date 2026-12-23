@@ -124,20 +124,20 @@ import Layout from "../../components/Layout.astro";
             .map((t) => {
               const who = t.buyer ? "CLIENT" : "PROSPECT";
               const rec = t.recovery
-                ? `<br><small class="muted">recovery: ${JSON.stringify(t.recovery)}</small>`
+                ? `<br><small class="muted">recovery: ${escapeHtml(JSON.stringify(t.recovery))}</small>`
                 : "";
               return `<tr>
-                <td>${String(t.createdAt || "").slice(0, 16)}</td>
+                <td>${escapeHtml(String(t.createdAt || "").slice(0, 16))}</td>
                 <td>
                   <span class="badge ${t.buyer ? "is-client" : ""}">${who}</span><br>
-                  <code>${t.email}</code>
-                  ${t.nick ? `<br>@${t.nick}` : ""}
+                  <code>${escapeHtml(t.email)}</code>
+                  ${t.nick ? `<br>@${escapeHtml(t.nick)}` : ""}
                 </td>
-                <td>${t.channel}·${t.subtype}</td>
-                <td>${t.productSlug || "—"}</td>
-                <td class="msg">${escapeHtml(t.message).slice(0, 280)}${rec}</td>
+                <td>${escapeHtml(t.channel)}·${escapeHtml(t.subtype)}</td>
+                <td>${escapeHtml(t.productSlug || "—")}</td>
+                <td class="msg">${escapeHtml(String(t.message || "").slice(0, 280))}${rec}</td>
                 <td>
-                  <select data-status-id="${t.id}">
+                  <select data-status-id="${escapeHtml(t.id)}">
                     ${["new", "triaged", "waiting", "done", "wontfix"]
                       .map(
                         (s) =>

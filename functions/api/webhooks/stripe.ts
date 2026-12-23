@@ -1,6 +1,7 @@
 /**
  * POST /api/webhooks/stripe
- * Checkout session completed → order paid + license key + email.
+ * Checkout session cobrada → order paid + license key + email.
+ * Métodos diferidos: se entrega en checkout.session.async_payment_succeeded.
  */
 
 import {
@@ -21,7 +22,7 @@ import {
   type CommerceOrder,
 } from "../../lib/commerce";
 import { findProduct } from "../../lib/products-catalog";
-import { findCatalogItem } from "../../lib/library-catalog";
+import { findCatalogItem, setCatalogAvailability } from "../../lib/library-catalog";
 import { sendStudioMail } from "../../lib/send-mail";
 
 type Env = CommerceEnv;
@@ -113,13 +114,20 @@ export async function onRequest(context: { request: Request; env: Env }) {
     return json({ ok: false, error: "invalid_json" }, 400);
   }
 
-  if (event.type !== "checkout.session.completed") {
+  if (
+    event.type !== "checkout.session.completed" &&
+    event.type !== "checkout.session.async_payment_succeeded"
+  ) {
     return json({ ok: true, ignored: event.type || "unknown" });
   }
 
   const session = event.data?.object || {};
   const sessionId = String(session.id || "");
   if (!sessionId) return json({ ok: false, error: "missing_session" }, 400);
+  const paymentStatus = String(session.payment_status || "");
+  if (paymentStatus !== "paid" && paymentStatus !== "no_payment_required") {
+    return json({ ok: true, ignored: "payment_pending", paymentStatus });
+  }
 
   const existing = await findOrderBySession(env.LIBRARY_BUCKET, sessionId);
   if (existing?.status === "paid") {
@@ -162,6 +170,7 @@ export async function onRequest(context: { request: Request; env: Env }) {
   let includeStems = false;
   let stemKeys: string[] = [];
   let orderKind: "software" | "music" = "software";
+  let exclusiveNote: string | null = null;
 
   if (isMusic) {
     orderKind = "music";
@@ -174,6 +183,19 @@ export async function onRequest(context: { request: Request; env: Env }) {
       planId === "master_stems" ||
       planId === "full";
     stemKeys = includeStems ? musicStemKeysFromItem(item) : [];
+
+    // Antes de guardar el pedido: si falla, Stripe reintenta el aviso completo.
+    const codes = String(meta.lineCodes || "").split(",");
+    if (item && codes.some((c) => c.startsWith("exclusive_") || c.startsWith("buyout"))) {
+      const before = String(item.availability || "available");
+      const after = codes.includes("remove_from_catalog") ? "off_catalog" : "sold_exclusive";
+      if (before === "available" || before === "reserved") {
+        await setCatalogAvailability(env.LIBRARY_BUCKET, item, after);
+        exclusiveNote = `Exclusiva: obra marcada como ${after}`;
+      } else {
+        exclusiveNote = `REVISAR: exclusiva cobrada sobre una obra que ya estaba ${before}`;
+      }
+    }
   } else {
     const product = await findProduct(env.LIBRARY_BUCKET, productSlug);
     productName = product?.name || meta.productName || productSlug;
@@ -337,6 +359,7 @@ export async function onRequest(context: { request: Request; env: Env }) {
       `Stems: ${stemKeys.length}`,
       `Stripe session: ${sessionId}`,
       `Mail cliente: ${mail.ok ? "ok" : mail.error}`,
+      ...(exclusiveNote ? [exclusiveNote] : []),
     ].join("\n"),
   });
 

@@ -23,8 +23,9 @@ import { findProduct } from "../lib/products-catalog";
 import { findCatalogItem } from "../lib/library-catalog";
 import { checkRateLimitAsync, clientIp, type RateLimitKv } from "../lib/rate-limit";
 import { incrementDownloadStat } from "../lib/download-stats";
+import { isInternalTraffic, type StatsFilterEnv } from "../lib/stats-filter";
 
-type Env = CommerceEnv & { RATE_LIMIT_KV?: RateLimitKv };
+type Env = CommerceEnv & StatsFilterEnv & { RATE_LIMIT_KV?: RateLimitKv };
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {

@@ -11,8 +11,9 @@ import {
   type DownloadStatKind,
 } from "../lib/download-stats";
 import type { ProductsBucket } from "../lib/products-catalog";
+import { isInternalTraffic, type StatsFilterEnv } from "../lib/stats-filter";
 
-type Env = {
+type Env = StatsFilterEnv & {
   LIBRARY_BUCKET?: ProductsBucket;
 };
 

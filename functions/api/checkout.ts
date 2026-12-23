@@ -230,6 +230,16 @@ export async function onRequest(context: { request: Request; env: Env }) {
     if (!item || String(item.availability || "") === "off_catalog") {
       return json({ ok: false, error: "work_not_found" }, 404);
     }
+    if (String(item.availability || "available") !== "available") {
+      return json(
+        {
+          ok: false,
+          error: "work_unavailable",
+          message: "Esta obra ya no está disponible para licenciar.",
+        },
+        409,
+      );
+    }
     if (item.licenseEnabled === false) {
       return json({ ok: false, error: "license_disabled" }, 400);
     }
@@ -248,7 +258,17 @@ export async function onRequest(context: { request: Request; env: Env }) {
 
     const wantStems = quote.lineItems.some((l) => l.code === "stems");
     const stemKeys = musicStemKeysFromItem(item);
-    const includeStems = wantStems && stemKeys.length > 0;
+    if (wantStems && !stemKeys.length) {
+      return json(
+        {
+          ok: false,
+          error: "no_stems",
+          message: "Esta obra no tiene stems disponibles. Desmarca los stems para continuar.",
+        },
+        400,
+      );
+    }
+    const includeStems = wantStems;
 
     const title = String(item.title || workSlug);
     const planName = quote.lineItems

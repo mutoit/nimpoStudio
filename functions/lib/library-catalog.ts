@@ -360,6 +360,30 @@ export async function findCatalogItem(
   return null;
 }
 
+/** Cambia la disponibilidad sin alterar el orden del catálogo. */
+export async function setCatalogAvailability(
+  bucket: CatalogBucket,
+  item: Record<string, unknown>,
+  availability: "available" | "reserved" | "sold_exclusive" | "off_catalog",
+): Promise<void> {
+  const slug = String(item.slug || "");
+  if (!slug) return;
+  const patch = { availability, updatedAt: new Date().toISOString() };
+  const current = await readCatalog(bucket);
+  if (current) {
+    const next = current.map((raw) =>
+      raw && typeof raw === "object" && (raw as { slug?: string }).slug === slug
+        ? { ...raw, ...patch }
+        : raw,
+    );
+    await bucket.put(CATALOG_KEY, JSON.stringify(next, null, 2), {
+      httpMetadata: { contentType: "application/json; charset=utf-8" },
+    });
+    await writeCatalogIndex(bucket, next);
+  }
+  await writeCatalogItem(bucket, { ...item, ...patch });
+}
+
 export async function deleteCatalogItem(
   bucket: CatalogBucket,
   slug: string,

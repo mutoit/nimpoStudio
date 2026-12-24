@@ -17,14 +17,23 @@ const contactHref = localizePath("/contacto", lang);
   <div class="container page">
     <p class="eyebrow">{t("aboutEyebrow")}</p>
     <header class="about-head">
-      <img
+      <video
         class="about-head__logo"
-        src="/images/logo-nimpo.png"
-        alt=""
-        width="96"
-        height="96"
-        decoding="async"
-      />
+        poster="/images/logo-nimpo-luz.jpg"
+        width="160"
+        height="160"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      >
+        <source
+          src="/images/logo-nimpo-luz.mp4"
+          type="video/mp4"
+          media="(prefers-reduced-motion: no-preference)"
+        />
+      </video>
       <h1 class="title">{site.name}</h1>
     </header>
     <div class="prose">
@@ -63,8 +72,8 @@ const contactHref = localizePath("/contacto", lang);
 
   .about-head__logo {
     flex-shrink: 0;
-    width: clamp(4.25rem, 12vw, 5.75rem);
-    height: clamp(4.25rem, 12vw, 5.75rem);
+    width: clamp(6.5rem, 26vw, 10rem);
+    height: clamp(6.5rem, 26vw, 10rem);
     border-radius: 50%;
     object-fit: cover;
     box-shadow:

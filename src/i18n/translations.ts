@@ -26,8 +26,10 @@ export const translations = {
 
     // Navigation
     navMusic: "Música",
+    navNeural: "Redes neuronales",
+    navGames: "Videojuegos",
     navLibrary: "Biblioteca",
-    navCatalog: "Productos",
+    navCatalog: "Software",
     navAccount: "Mi cuenta",
     navAbout: "Sobre",
     navContact: "Contacto",
@@ -86,7 +88,7 @@ export const translations = {
       "Composiciones originales y previews en la biblioteca. La tienda y el área de clientes llegarán en próximas fases.",
 
     // Catalog / software products
-    catalogTitle: "Productos",
+    catalogTitle: "Software",
     catalogSubtitle: "Software",
     catalogDesc:
       "Plugins, apps y tools del estudio. Elige uno en el panel para ver descripción, imágenes o vídeo.",
@@ -464,8 +466,10 @@ export const translations = {
     construction: "in construction",
 
     navMusic: "Music",
+    navNeural: "Neural networks",
+    navGames: "Video games",
     navLibrary: "Library",
-    navCatalog: "Products",
+    navCatalog: "Software",
     navAccount: "My account",
     navAbout: "About",
     navContact: "Contact",
@@ -521,7 +525,7 @@ export const translations = {
     homeStoreNote:
       "Original compositions and previews live in the library. The store and client area will arrive in later phases.",
 
-    catalogTitle: "Products",
+    catalogTitle: "Software",
     catalogSubtitle: "Software",
     catalogDesc:
       "Studio plugins, apps and tools. Pick one in the panel to see description, images or video.",
@@ -883,8 +887,10 @@ export const translations = {
     construction: "en construction",
 
     navMusic: "Musique",
+    navNeural: "Réseaux neuronaux",
+    navGames: "Jeux vidéo",
     navLibrary: "Bibliothèque",
-    navCatalog: "Produits",
+    navCatalog: "Logiciels",
     navAccount: "Mon compte",
     navAbout: "À propos",
     navContact: "Contact",
@@ -940,7 +946,7 @@ export const translations = {
     homeStoreNote:
       "Compositions originales et extraits dans la bibliothèque. La boutique et l'espace client arriveront plus tard.",
 
-    catalogTitle: "Produits",
+    catalogTitle: "Logiciels",
     catalogSubtitle: "Logiciel",
     catalogDesc:
       "Plugins, apps et outils du studio. Choisissez-en un dans le panneau pour voir description, images ou vidéo.",

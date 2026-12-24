@@ -28,7 +28,7 @@ export const translations = {
     navMusic: "Música",
     navNeural: "Redes neuronales",
     navGames: "Videojuegos",
-    navLibrary: "Biblioteca",
+    navLibrary: "Música",
     navCatalog: "Software",
     navAccount: "Mi cuenta",
     navAbout: "Sobre",
@@ -38,7 +38,7 @@ export const translations = {
     navMenuClose: "Cerrar menú",
 
     libEyebrow: "Catálogo unificado",
-    libTitle: "Biblioteca",
+    libTitle: "Música",
     libDesc:
       "Miniaturas de vídeo y pistas con stems. Filtra arriba, abre un ítem para detalles y licencia.",
     libFilters: "Filtros",
@@ -78,14 +78,14 @@ export const translations = {
     uiSizeL: "Grande",
 
     // Home
-    homeLibrary: "Ver biblioteca",
+    homeLibrary: "Escuchar música",
     homeListen: "Escuchar música",
     homeCatalog: "Catálogo",
     homeContact: "Contacto",
     homeFeatured: "Destacados",
     homeViewAll: "Ver todo →",
     homeStoreNote:
-      "Composiciones originales y previews en la biblioteca. La tienda y el área de clientes llegarán en próximas fases.",
+      "Composiciones originales y previews en el apartado de música. La tienda y el área de clientes llegarán en próximas fases.",
 
     // Catalog / software products
     catalogTitle: "Software",
@@ -130,7 +130,7 @@ export const translations = {
     contactAddNetworks: "Añade tus redes en src/config/site.json",
     contactLicenseTitle: "Consultas sobre licencias",
     contactLicenseLead:
-      "Si tienes dudas sobre licencias, usos o un presupuesto, escríbenos. Para pedir una licencia de una obra concreta, usa el botón Licenciar en la biblioteca.",
+      "Si tienes dudas sobre licencias, usos o un presupuesto, escríbenos. Para pedir una licencia de una obra concreta, usa el botón Licenciar en el apartado Música.",
 
     // Product detail
     productBack: "← Volver al catálogo",
@@ -468,7 +468,7 @@ export const translations = {
     navMusic: "Music",
     navNeural: "Neural networks",
     navGames: "Video games",
-    navLibrary: "Library",
+    navLibrary: "Music",
     navCatalog: "Software",
     navAccount: "My account",
     navAbout: "About",
@@ -478,7 +478,7 @@ export const translations = {
     navMenuClose: "Close menu",
 
     libEyebrow: "Unified catalog",
-    libTitle: "Library",
+    libTitle: "Music",
     libDesc:
       "Video thumbnails and stem tracks. Filter above, open an item for details and licensing.",
     libFilters: "Filters",
@@ -516,14 +516,14 @@ export const translations = {
     uiSizeM: "Medium",
     uiSizeL: "Large",
 
-    homeLibrary: "Browse library",
+    homeLibrary: "Listen to music",
     homeListen: "Listen to music",
     homeCatalog: "Catalog",
     homeContact: "Contact",
     homeFeatured: "Featured",
     homeViewAll: "View all →",
     homeStoreNote:
-      "Original compositions and previews live in the library. The store and client area will arrive in later phases.",
+      "Original compositions and previews live in the music section. The store and client area will arrive in later phases.",
 
     catalogTitle: "Software",
     catalogSubtitle: "Software",
@@ -564,7 +564,7 @@ export const translations = {
     contactAddNetworks: "Add your social links in src/config/site.json",
     contactLicenseTitle: "License questions",
     contactLicenseLead:
-      "If you have questions about licenses, uses or a quote, write to us. To license a specific work, use the License button in the library.",
+      "If you have questions about licenses, uses or a quote, write to us. To license a specific work, use the License button in the Music section.",
 
     productBack: "← Back to catalog",
     productLicense: "License",
@@ -889,7 +889,7 @@ export const translations = {
     navMusic: "Musique",
     navNeural: "Réseaux neuronaux",
     navGames: "Jeux vidéo",
-    navLibrary: "Bibliothèque",
+    navLibrary: "Musique",
     navCatalog: "Logiciels",
     navAccount: "Mon compte",
     navAbout: "À propos",
@@ -899,7 +899,7 @@ export const translations = {
     navMenuClose: "Fermer le menu",
 
     libEyebrow: "Catalogue unifié",
-    libTitle: "Bibliothèque",
+    libTitle: "Musique",
     libDesc:
       "Miniatures vidéo et pistes stems. Filtrez en haut, ouvrez un élément pour détails et licence.",
     libFilters: "Filtres",
@@ -937,14 +937,14 @@ export const translations = {
     uiSizeM: "Moyen",
     uiSizeL: "Grand",
 
-    homeLibrary: "Voir la bibliothèque",
+    homeLibrary: "Écouter la musique",
     homeListen: "Écouter la musique",
     homeCatalog: "Catalogue",
     homeContact: "Contact",
     homeFeatured: "En vedette",
     homeViewAll: "Voir tout →",
     homeStoreNote:
-      "Compositions originales et extraits dans la bibliothèque. La boutique et l'espace client arriveront plus tard.",
+      "Compositions originales et extraits dans la section musique. La boutique et l'espace client arriveront plus tard.",
 
     catalogTitle: "Logiciels",
     catalogSubtitle: "Logiciel",
@@ -985,7 +985,7 @@ export const translations = {
     contactAddNetworks: "Ajoutez vos réseaux dans src/config/site.json",
     contactLicenseTitle: "Questions sur les licences",
     contactLicenseLead:
-      "Si vous avez des questions sur les licences, les usages ou un devis, écrivez-nous. Pour licencier une œuvre précise, utilisez le bouton Licencier dans la bibliothèque.",
+      "Si vous avez des questions sur les licences, les usages ou un devis, écrivez-nous. Pour licencier une œuvre précise, utilisez le bouton Licencier dans la section Musique.",
 
     productBack: "← Retour au catalogue",
     productLicense: "Licence",

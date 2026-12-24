@@ -111,11 +111,16 @@ export const translations = {
     aboutEyebrow: "Sobre mí",
     aboutTitle: "Sobre",
     aboutP1:
-      "Nimpo 3D Studio es mi marca personal para productos digitales: software y música. Hace más de quince años empecé a componer por mi cuenta, tocando el piano con un solo dedo. Fue un camino emocionante: descubrir qué significa componer y, a la vez, descubrir mis habilidades y mi pasión.",
+      "Nimpo 3D Studio es mi marca personal para las cosas que me apasionan. Hace más de quince años empecé a componer por mi cuenta, tocando el piano con un solo dedo. Fue un camino emocionante: descubrir qué significa componer y, a la vez, descubrir mis habilidades y mi pasión.",
     aboutP2:
       "Mis creaciones nacen de la inspiración —supongo que es cuando bajan las musas—; nada está planificado. El 99 % de mis obras son MIDI, tocadas o compuestas por mí, aunque me encanta mezclarlas con las texturas de la música electrónica.",
     aboutP3:
-      "Aunque la mayor parte de mi trabajo es por cuenta propia, puedo colaborar en proyectos. Si te gusta mi estilo, no dudes en escribirme. Puedo adaptarme a otros géneros, pero siempre intentaré verlo desde mi perspectiva: así el resultado es más genuino.",
+      "En cuanto a la música, aunque la mayor parte de mi trabajo es por cuenta propia, puedo colaborar en proyectos. Si te gusta mi estilo, no dudes en escribirme. Puedo adaptarme a otros géneros, pero siempre intentaré verlo desde mi perspectiva: así el resultado es más genuino.",
+    aboutMindTitle: "Redes neuronales y conciencia",
+    aboutMind1:
+      "Otra cosa que me apasiona son las redes neuronales. Me interesa cómo aprenden y, detrás de eso, una pregunta más grande: qué es la conciencia y en qué estados puede darse.",
+    aboutMind2:
+      "Me atrae también el punto en el que la tecnología y la biología se juntan. Creo de verdad que los límites físicos que tenemos hoy son solo una etapa, y que uno de nuestros caminos es llegar, en alguno de nuestros estados, a formar parte del mundo digital.",
     aboutP4: "Gracias por visitarme.",
     aboutP5: "¿Tienes un proyecto o quieres hablar?",
     aboutContactLink: "Escríbeme",
@@ -546,11 +551,16 @@ export const translations = {
     aboutEyebrow: "About me",
     aboutTitle: "About",
     aboutP1:
-      "Nimpo 3D Studio is my personal brand for digital products — software and music. More than fifteen years ago I started composing on my own, playing piano with a single finger. It was an exciting path: discovering what composition really is, and discovering my own skills and passion.",
+      "Nimpo 3D Studio is my personal brand for the things I’m passionate about. More than fifteen years ago I started composing on my own, playing piano with a single finger. It was an exciting path: discovering what composition really is, and discovering my own skills and passion.",
     aboutP2:
       "My work comes from inspiration — I suppose that’s when the muses show up — nothing is planned in advance. About 99% of my pieces are MIDI, performed or written by me, though I love blending them with the textures of electronic music.",
     aboutP3:
-      "Most of my work is independent, but I can join projects too. If you like my style, feel free to write. I can adapt to other styles, yet I always try to see them from my own perspective — that keeps the result more genuine.",
+      "As for music, most of my work is independent, but I can join projects too. If you like my style, feel free to write. I can adapt to other styles, yet I always try to see them from my own perspective — that keeps the result more genuine.",
+    aboutMindTitle: "Neural networks and consciousness",
+    aboutMind1:
+      "Another thing I’m passionate about is neural networks. I’m interested in how they learn and, behind that, in a bigger question: what consciousness is and in which states it can exist.",
+    aboutMind2:
+      "I’m also drawn to the point where technology and biology meet. I truly believe that the physical limits we have today are just a stage, and that one of our paths is to become, in one of our states, part of the digital world.",
     aboutP4: "Thank you for visiting.",
     aboutP5: "Have a project or want to talk?",
     aboutContactLink: "Write to me",
@@ -967,11 +977,16 @@ export const translations = {
     aboutEyebrow: "À propos de moi",
     aboutTitle: "À propos",
     aboutP1:
-      "Nimpo 3D Studio est ma marque personnelle pour les produits numériques — logiciel et musique. Il y a plus de quinze ans, j’ai commencé à composer seul, en jouant du piano avec un seul doigt. Ce fut un chemin passionnant : découvrir ce qu’est la composition, et découvrir en même temps mes aptitudes et ma passion.",
+      "Nimpo 3D Studio est ma marque personnelle pour les choses qui me passionnent. Il y a plus de quinze ans, j’ai commencé à composer seul, en jouant du piano avec un seul doigt. Ce fut un chemin passionnant : découvrir ce qu’est la composition, et découvrir en même temps mes aptitudes et ma passion.",
     aboutP2:
       "Mes créations naissent de l’inspiration — je suppose que c’est quand les muses descendent — ; rien n’est planifié. Environ 99 % de mes œuvres sont en MIDI, jouées ou composées par moi, même si j’adore les mélanger aux textures de la musique électronique.",
     aboutP3:
-      "La majeure partie de mon travail est indépendante, mais je peux aussi collaborer sur des projets. Si mon style vous plaît, n’hésitez pas à m’écrire. Je peux m’adapter à d’autres styles, tout en cherchant toujours à les voir depuis ma perspective — ce qui rend le résultat plus authentique.",
+      "Côté musique, la majeure partie de mon travail est indépendante, mais je peux aussi collaborer sur des projets. Si mon style vous plaît, n’hésitez pas à m’écrire. Je peux m’adapter à d’autres styles, tout en cherchant toujours à les voir depuis ma perspective — ce qui rend le résultat plus authentique.",
+    aboutMindTitle: "Réseaux de neurones et conscience",
+    aboutMind1:
+      "Les réseaux de neurones me passionnent aussi. Je m’intéresse à la façon dont ils apprennent et, derrière cela, à une question plus vaste : ce qu’est la conscience et dans quels états elle peut exister.",
+    aboutMind2:
+      "Je suis également attiré par le point où la technologie et la biologie se rejoignent. Je crois vraiment que nos limites physiques actuelles ne sont qu’une étape, et que l’une de nos voies est d’arriver, dans l’un de nos états, à faire partie du monde numérique.",
     aboutP4: "Merci de votre visite.",
     aboutP5: "Un projet, ou envie d’en parler ?",
     aboutContactLink: "Écrivez-moi",

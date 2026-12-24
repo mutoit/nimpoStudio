@@ -1,5 +1,6 @@
 ---
 import Layout from "../../../components/Layout.astro";
+import Lightbox from "../../../components/Lightbox.astro";
 import games from "../../../data/games.json";
 import type { Locale } from "../../../i18n/translations";
 import { useTranslations, localizePath } from "../../../lib/locale";
@@ -16,16 +17,16 @@ const { game: base } = Astro.props as { game: (typeof games)[number] };
 const game = lang === "es" ? base : { ...base, ...base.i18n[lang] };
 const t = useTranslations(lang);
 const L = {
-  es: { story: "De qué va", finds: "Qué vas a encontrar", play: "Cómo se juega", dev: "En desarrollo", out: "Disponible", ask: "Avísame cuando salga", shots: "Imágenes" },
-  en: { story: "The story", finds: "What you can find", play: "How it plays", dev: "In development", out: "Available", ask: "Let me know when it's out", shots: "Screenshots" },
-  fr: { story: "L'histoire", finds: "Ce qu'on peut trouver", play: "Comment on joue", dev: "En développement", out: "Disponible", ask: "Me prévenir à la sortie", shots: "Images" },
+  es: { close: "Cerrar", prev: "Anterior", next: "Siguiente", story: "De qué va", finds: "Qué vas a encontrar", play: "Cómo se juega", dev: "En desarrollo", out: "Disponible", ask: "Avísame cuando salga", shots: "Imágenes" },
+  en: { close: "Close", prev: "Previous", next: "Next", story: "The story", finds: "What you can find", play: "How it plays", dev: "In development", out: "Available", ask: "Let me know when it's out", shots: "Screenshots" },
+  fr: { close: "Fermer", prev: "Précédente", next: "Suivante", story: "L'histoire", finds: "Ce qu'on peut trouver", play: "Comment on joue", dev: "En développement", out: "Disponible", ask: "Me prévenir à la sortie", shots: "Images" },
 }[lang];
 ---
 
 <Layout title={game.title} description={game.genre} lang={lang}>
   <div class="container page">
     <p><a href={localizePath("/videojuegos", lang)}>← {t("navGames")}</a></p>
-    <img class="cover" src={game.cover} alt={game.title} />
+    <a href={game.cover} data-lightbox><img class="cover" src={game.cover} alt={game.title} /></a>
     <div class="cols">
       <div>
         <h1>{game.title}</h1>
@@ -48,15 +49,17 @@ const L = {
     <h2>{L.shots}</h2>
     <div class="shots">
       {game.gallery.map((src, i) => (
-        <a href={src} target="_blank" rel="noopener"><img src={src} alt={`${game.title} ${i + 1}`} loading="lazy" /></a>
+        <a href={src} data-lightbox><img src={src} alt={`${game.title} ${i + 1}`} loading="lazy" /></a>
       ))}
     </div>
   </div>
+  <Lightbox close={L.close} prev={L.prev} next={L.next} />
 </Layout>
 
 <style>
   .page { padding-block: 1.5rem 5rem; }
   a { color: var(--color-muted); text-decoration: none; }
+  [data-lightbox] { display: block; cursor: zoom-in; }
   img { display: block; width: 100%; object-fit: cover; border: 1px solid var(--color-border); border-radius: var(--radius); }
   .cover { aspect-ratio: 16 / 9; }
   dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }

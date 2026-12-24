@@ -1,0 +1,78 @@
+---
+// Visor de imágenes: abre en grande cualquier <a data-lightbox> de la página.
+// Sin JavaScript los enlaces siguen abriendo el archivo.
+interface Props {
+  close: string;
+  prev: string;
+  next: string;
+}
+const { close, prev, next } = Astro.props;
+---
+
+<dialog class="lightbox">
+  <img alt="" />
+  <button type="button" class="lightbox__close" aria-label={close}>✕</button>
+  <button type="button" class="lightbox__prev" aria-label={prev}>‹</button>
+  <button type="button" class="lightbox__next" aria-label={next}>›</button>
+  <p aria-live="polite"></p>
+</dialog>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>("dialog.lightbox");
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")];
+  if (box && links.length) {
+    const img = box.querySelector("img")!;
+    const count = box.querySelector("p")!;
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + links.length) % links.length;
+      img.src = links[at].href;
+      img.alt = links[at].querySelector("img")?.alt ?? "";
+      count.textContent = `${at + 1} / ${links.length}`;
+    };
+    links.forEach((a, i) =>
+      a.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        show(i);
+        box.showModal();
+        document.documentElement.style.overflow = "hidden";
+      })
+    );
+    // Escape lo cierra el propio <dialog>.
+    box.addEventListener("close", () => (document.documentElement.style.overflow = ""));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+    box.querySelector(".lightbox__close")!.addEventListener("click", () => box.close());
+    box.querySelector(".lightbox__prev")!.addEventListener("click", () => show(at - 1));
+    box.querySelector(".lightbox__next")!.addEventListener("click", () => show(at + 1));
+    // Clic en el fondo: el dialog ocupa toda la ventana.
+    box.addEventListener("click", (e) => e.target === box && box.close());
+    // Deslizar con el dedo.
+    let x = 0;
+    box.addEventListener("touchstart", (e) => (x = e.changedTouches[0].clientX), { passive: true });
+    box.addEventListener("touchend", (e) => {
+      const d = e.changedTouches[0].clientX - x;
+      if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .lightbox { width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: rgb(5 5 7 / 0.96); color: var(--color-fg); }
+  .lightbox[open] { display: flex; align-items: center; justify-content: center; }
+  .lightbox img { max-width: calc(100% - 8rem); max-height: calc(100% - 7rem); }
+  button { position: absolute; width: 3rem; height: 3rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-fg); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  button:hover { color: var(--color-accent); border-color: var(--color-accent); }
+  .lightbox__close { top: 1rem; right: 1rem; font-size: 1.1rem; }
+  .lightbox__prev, .lightbox__next { top: calc(50% - 1.5rem); }
+  .lightbox__prev { left: 0.5rem; }
+  .lightbox__next { right: 0.5rem; }
+  p { position: absolute; bottom: 0.75rem; margin: 0; color: var(--color-muted); font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .lightbox img { max-width: 100%; }
+    .lightbox__prev, .lightbox__next { top: auto; bottom: 0.75rem; }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import Layout from "../../../components/Layout.astro";
+import games from "../../../data/games.json";
+import type { Locale } from "../../../i18n/translations";
+import { useTranslations, localizePath } from "../../../lib/locale";
+
+export function getStaticPaths() {
+  return (["es", "en", "fr"] as const).flatMap((lang) =>
+    games.map((game) => ({ params: { lang, slug: game.slug }, props: { game } }))
+  );
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const { game: base } = Astro.props as { game: (typeof games)[number] };
+// El español es el texto base; en/fr lo sobrescriben.
+const game = lang === "es" ? base : { ...base, ...base.i18n[lang] };
+const t = useTranslations(lang);
+const L = {
+  es: { story: "De qué va", finds: "Qué vas a encontrar", play: "Cómo se juega", dev: "En desarrollo", out: "Disponible", ask: "Avísame cuando salga", shots: "Imágenes" },
+  en: { story: "The story", finds: "What you can find", play: "How it plays", dev: "In development", out: "Available", ask: "Let me know when it's out", shots: "Screenshots" },
+  fr: { story: "L'histoire", finds: "Ce qu'on peut trouver", play: "Comment on joue", dev: "En développement", out: "Disponible", ask: "Me prévenir à la sortie", shots: "Images" },
+}[lang];
+---
+
+<Layout title={game.title} description={game.genre} lang={lang}>
+  <div class="container page">
+    <p><a href={localizePath("/videojuegos", lang)}>← {t("navGames")}</a></p>
+    <img class="cover" src={game.cover} alt={game.title} />
+    <div class="cols">
+      <div>
+        <h1>{game.title}</h1>
+        <p class="tagline">{game.tagline}</p>
+        <p class="lead">{game.summary}</p>
+        <h2>{L.story}</h2>
+        {game.story.map((p) => <p>{p}</p>)}
+        <h2>{L.finds}</h2>
+        <ul>{game.finds.map(([h, d]) => <li><strong>{h}.</strong> {d}</li>)}</ul>
+        <h2>{L.play}</h2>
+        <ul>{game.play.map(([h, d]) => <li><strong>{h}.</strong> {d}</li>)}</ul>
+      </div>
+      <aside>
+        <p>{game.genre}</p>
+        <p>{L[game.status as "dev" | "out"]}</p>
+        <dl>{game.data.map(([k, v]) => (<Fragment><dt>{k}</dt><dd>{v}</dd></Fragment>))}</dl>
+        <a class="cta" href={localizePath("/contacto", lang)}>{L.ask}</a>
+      </aside>
+    </div>
+    <h2>{L.shots}</h2>
+    <div class="shots">
+      {game.gallery.map((src, i) => (
+        <a href={src} target="_blank" rel="noopener"><img src={src} alt={`${game.title} ${i + 1}`} loading="lazy" /></a>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page { padding-block: 1.5rem 5rem; }
+  a { color: var(--color-muted); text-decoration: none; }
+  img { display: block; width: 100%; object-fit: cover; border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .cover { aspect-ratio: 16 / 9; }
+  dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  dd { margin: 0 0 0.7rem; color: var(--color-fg); }
+  .cols { display: grid; grid-template-columns: 1fr 16rem; gap: 2.5rem; margin-top: 1.75rem; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; }
+  h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.75rem); }
+  h2 { margin: 2.5rem 0 1rem; }
+  .tagline { color: var(--color-accent); }
+  .cols > div p, li { line-height: 1.7; }
+  .lead { font-size: 1.1rem; }
+  aside { align-self: start; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+  aside p { margin: 0 0 0.6rem; color: var(--color-muted); }
+  .cta { display: block; text-align: center; padding: 0.7rem; border: 1px solid rgb(201 169 98 / 0.35); border-radius: var(--radius); background: var(--color-accent-light); color: var(--color-accent); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+  .shots img { aspect-ratio: 16 / 9; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+</style>

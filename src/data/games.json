@@ -1,0 +1,235 @@
+[
+  {
+    "slug": "tarsis",
+    "title": "Tarsis",
+    "status": "dev",
+    "genre": "Aventura espacial en 2D: pilotaje, supervivencia, combate, comercio y misterio. Un jugador.",
+    "tagline": "Aquí las catástrofes son cosa de todos los días. Lo que acabas de encontrar, no.",
+    "summary": "Ismael trabaja en uno de los rincones más peligrosos del espacio, entre piratas, un agujero negro y tormentas más grandes que planetas. Para él es un día cualquiera. Hasta que da con el rastro de Lao, un científico que no debería haber existido, y descubre que no es el único que lo busca.",
+    "data": [
+      [
+        "Plataforma",
+        "Windows"
+      ],
+      [
+        "Controles",
+        "Teclado y ratón, o mando"
+      ],
+      [
+        "Idioma",
+        "Español"
+      ],
+      [
+        "Motor",
+        "Nimpo 3D Studio"
+      ]
+    ],
+    "cover": "/images/juegos/tarsis/01.jpg",
+    "gallery": [
+      "/images/juegos/tarsis/02.jpg",
+      "/images/juegos/tarsis/03.jpg",
+      "/images/juegos/tarsis/04.jpg",
+      "/images/juegos/tarsis/05.jpg",
+      "/images/juegos/tarsis/06.jpg",
+      "/images/juegos/tarsis/07.jpg",
+      "/images/juegos/tarsis/08.jpg",
+      "/images/juegos/tarsis/09.jpg",
+      "/images/juegos/tarsis/10.jpg"
+    ],
+    "story": [
+      "Ismael se gana la vida sacando mineral del espacio con una nave vieja y muchas deudas. A su alrededor todo es descomunal: tormentas en las que cabe un planeta entero, grietas que deforman el espacio, un agujero negro que no suelta lo que atrapa. Él ya ni levanta la vista. Es su trabajo.",
+      "Lo que no es normal es lo que encuentra al seguir las rutas del antiguo dueño de su nave, que un día no volvió: el rastro del doctor Lao, un científico que viajó más lejos que nadie. Todo indica que vivió antes que la primera ciudad. Y sus mapas muestran un cielo que no es este.",
+      "¿Quién era Lao? ¿De dónde venía? ¿Qué estaba buscando? Para saberlo, Ismael tendrá que entrar donde nadie se atreve y volver a hablar con su hija, Vera, la única capaz de entender lo que Lao dejó. Hay más gente detrás de ese secreto, y lleva mucho más tiempo buscándolo."
+    ],
+    "finds": [
+      [
+        "Tormentas descomunales",
+        "De fuego, hielo, electricidad y radiación, lluvias de ácido y de meteoritos."
+      ],
+      [
+        "Catástrofes galácticas",
+        "Grietas que deforman el espacio, un agujero negro y tormentas que cruzan el sistema y arrasan lo que encuentran."
+      ],
+      [
+        "Combates",
+        "Contra piratas con todo tipo de armas: cañones, arpones, plasma, misiles, descargas eléctricas, minas y muchas más."
+      ],
+      [
+        "Comercio",
+        "Minerales, encargos, armas y piezas para mejorar la nave y el traje."
+      ],
+      [
+        "Refugio",
+        "Una ciudad, posadas, gasolineras y hangares donde resguardarse, y a los que también se puede defender."
+      ],
+      [
+        "Lugares por explorar",
+        "Campos de asteroides, zonas sin señalar y un inmenso cementerio de naves."
+      ]
+    ],
+    "play": [
+      [
+        "Trabaja",
+        "Extrae mineral, cumple encargos y mejora tu nave."
+      ],
+      [
+        "Sobrevive",
+        "Vigila el casco, el combustible y el cielo. Hay que saber cuándo entrar y cuándo salir corriendo."
+      ],
+      [
+        "Coopera",
+        "Los demás pilotos tienen su propia vida: pídeles ayuda, y ayúdales cuando la necesiten."
+      ],
+      [
+        "Avanza en la historia",
+        "Cuanto mejor es tu nave, más lejos llegas tras el rastro de Lao."
+      ]
+    ],
+    "i18n": {
+      "en": {
+        "tagline": "Around here, catastrophes happen every day. What you have just found doesn't.",
+        "genre": "2D space adventure: piloting, survival, combat, trading and mystery. Single player.",
+        "summary": "Ismael works in one of the most dangerous corners of space, among pirates, a black hole and storms bigger than planets. To him it is just another day. Until he comes across the trail of Lao, a scientist who should never have existed, and finds out he is not the only one looking for it.",
+        "story": [
+          "Ismael makes a living mining space with an old ship and a lot of debt. Everything around him is colossal: storms big enough to hold a whole planet, rifts that bend space, a black hole that never lets go of what it catches. He doesn't even look up any more. It's his job.",
+          "What isn't normal is what he finds when he follows the routes of his ship's previous owner, who one day never came back: the trail of Doctor Lao, a scientist who travelled farther than anyone. Everything suggests he lived before the first city. And his maps show a sky that is not this one.",
+          "Who was Lao? Where did he come from? What was he looking for? To find out, Ismael will have to go where no one dares and speak again to his daughter, Vera, the only one able to understand what Lao left behind. Others are after that secret, and they have been searching for it far longer."
+        ],
+        "finds": [
+          [
+            "Colossal storms",
+            "Of fire, ice, electricity and radiation, acid rain and meteor showers."
+          ],
+          [
+            "Galactic catastrophes",
+            "Rifts that bend space, a black hole and storms that sweep across the system and wreck whatever they meet."
+          ],
+          [
+            "Combat",
+            "Against pirates with all kinds of weapons: cannons, harpoons, plasma, missiles, electric discharges, mines and many more."
+          ],
+          [
+            "Trade",
+            "Minerals, jobs, weapons and parts to upgrade your ship and suit."
+          ],
+          [
+            "Shelter",
+            "A city, inns, fuel stations and hangars where you can take cover, and which you can also defend."
+          ],
+          [
+            "Places to explore",
+            "Asteroid fields, uncharted areas and an immense ship graveyard."
+          ]
+        ],
+        "play": [
+          [
+            "Work",
+            "Mine ore, complete jobs and upgrade your ship."
+          ],
+          [
+            "Survive",
+            "Watch your hull, your fuel and the sky. You need to know when to go in and when to run."
+          ],
+          [
+            "Cooperate",
+            "The other pilots have lives of their own: ask them for help, and help them when they need it."
+          ],
+          [
+            "Advance the story",
+            "The better your ship, the farther you can follow Lao's trail."
+          ]
+        ],
+        "data": [
+          [
+            "Platform",
+            "Windows"
+          ],
+          [
+            "Controls",
+            "Keyboard and mouse, or gamepad"
+          ],
+          [
+            "Language",
+            "Spanish"
+          ],
+          [
+            "Engine",
+            "Nimpo 3D Studio"
+          ]
+        ]
+      },
+      "fr": {
+        "tagline": "Ici, les catastrophes sont quotidiennes. Ce que vous venez de trouver, non.",
+        "genre": "Aventure spatiale en 2D : pilotage, survie, combat, commerce et mystère. Un joueur.",
+        "summary": "Ismael travaille dans l'un des recoins les plus dangereux de l'espace, entre pirates, trou noir et tempêtes plus grandes que des planètes. Pour lui, c'est un jour comme un autre. Jusqu'à ce qu'il tombe sur la trace de Lao, un scientifique qui n'aurait pas dû exister, et découvre qu'il n'est pas le seul à la chercher.",
+        "story": [
+          "Ismael gagne sa vie en extrayant du minerai dans l'espace avec un vieux vaisseau et beaucoup de dettes. Autour de lui, tout est démesuré : des tempêtes qui contiendraient une planète entière, des failles qui déforment l'espace, un trou noir qui ne lâche pas ce qu'il attrape. Il ne lève même plus les yeux. C'est son métier.",
+          "Ce qui n'est pas normal, c'est ce qu'il trouve en suivant les routes de l'ancien propriétaire de son vaisseau, qui un jour n'est pas revenu : la trace du docteur Lao, un scientifique qui est allé plus loin que personne. Tout indique qu'il a vécu avant la première ville. Et ses cartes montrent un ciel qui n'est pas celui-ci.",
+          "Qui était Lao ? D'où venait-il ? Que cherchait-il ? Pour le savoir, Ismael devra entrer là où personne n'ose aller et reparler à sa fille, Vera, la seule capable de comprendre ce que Lao a laissé. D'autres sont derrière ce secret, et le cherchent depuis bien plus longtemps."
+        ],
+        "finds": [
+          [
+            "Des tempêtes démesurées",
+            "De feu, de glace, d'électricité et de radiations, des pluies d'acide et de météorites."
+          ],
+          [
+            "Des catastrophes galactiques",
+            "Des failles qui déforment l'espace, un trou noir et des tempêtes qui traversent le système et ravagent tout sur leur passage."
+          ],
+          [
+            "Des combats",
+            "Contre des pirates, avec toutes sortes d'armes : canons, harpons, plasma, missiles, décharges électriques, mines et bien d'autres."
+          ],
+          [
+            "Du commerce",
+            "Minerais, contrats, armes et pièces pour améliorer le vaisseau et la combinaison."
+          ],
+          [
+            "Des refuges",
+            "Une ville, des auberges, des stations-service et des hangars où s'abriter, et que l'on peut aussi défendre."
+          ],
+          [
+            "Des lieux à explorer",
+            "Des champs d'astéroïdes, des zones non répertoriées et un immense cimetière de vaisseaux."
+          ]
+        ],
+        "play": [
+          [
+            "Travaillez",
+            "Extrayez du minerai, remplissez des contrats et améliorez votre vaisseau."
+          ],
+          [
+            "Survivez",
+            "Surveillez la coque, le carburant et le ciel. Il faut savoir quand entrer et quand prendre la fuite."
+          ],
+          [
+            "Coopérez",
+            "Les autres pilotes ont leur propre vie : demandez-leur de l'aide, et aidez-les quand ils en ont besoin."
+          ],
+          [
+            "Avancez dans l'histoire",
+            "Meilleur est votre vaisseau, plus loin vous suivez la trace de Lao."
+          ]
+        ],
+        "data": [
+          [
+            "Plateforme",
+            "Windows"
+          ],
+          [
+            "Commandes",
+            "Clavier et souris, ou manette"
+          ],
+          [
+            "Langue",
+            "Espagnol"
+          ],
+          [
+            "Moteur",
+            "Nimpo 3D Studio"
+          ]
+        ]
+      }
+    }
+  }
+]

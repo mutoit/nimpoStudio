@@ -1,0 +1,90 @@
+---
+import Layout from "../../../components/Layout.astro";
+import games from "../../../data/games.json";
+import type { Locale } from "../../../i18n/translations";
+import { useTranslations, localizePath } from "../../../lib/locale";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "es" } }, { params: { lang: "en" } }, { params: { lang: "fr" } }];
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = useTranslations(lang);
+const L = {
+  es: { all: "Todos", dev: "En desarrollo", out: "Disponible" },
+  en: { all: "All", dev: "In development", out: "Available" },
+  fr: { all: "Tous", dev: "En développement", out: "Disponible" },
+}[lang];
+// El primero de games.json es el destacado; el resto van en la rejilla.
+const [star, ...rest] = games.map((g) => (lang === "es" ? g : { ...g, ...g.i18n[lang] }));
+const href = (slug: string) => localizePath(`/videojuegos/${slug}`, lang);
+const showFilters = new Set(games.map((g) => g.status)).size > 1;
+---
+
+<Layout title={t("navGames")} description={t("siteDescription")} lang={lang}>
+  <div class="container page">
+    <h1>{t("navGames")}</h1>
+
+    <a class="star" href={href(star.slug)} data-status={star.status}>
+      <img src={star.cover} alt={star.title} />
+      <span class="star__text">
+        <span class="badge">{L[star.status as "dev" | "out"]}</span>
+        <strong>{star.title}</strong>
+        <span>{star.genre}</span>
+      </span>
+    </a>
+
+    {showFilters && (
+      <div class="filters">
+        {(["all", "out", "dev"] as const).map((f) => (
+          <button type="button" data-filter={f} aria-pressed={f === "all" ? "true" : "false"}>{L[f]}</button>
+        ))}
+      </div>
+    )}
+
+    <ul class="grid">
+      {rest.map((g) => (
+        <li data-status={g.status}>
+          <a href={href(g.slug)}>
+            <img src={g.cover} alt={g.title} loading="lazy" />
+            <strong>{g.title}</strong>
+            <span>{g.genre} · {L[g.status as "dev" | "out"]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const f = b.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll<HTMLElement>("li[data-status]").forEach((li) => {
+        li.hidden = f !== "all" && li.dataset.status !== f;
+      });
+    });
+  });
+</script>
+
+<style>
+  .page { padding-block: 2.5rem 5rem; }
+  h1 { margin: 0 0 1.5rem; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 600; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; object-fit: cover; }
+  .star { display: block; position: relative; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .star img { aspect-ratio: 2 / 1; }
+  .star__text { position: absolute; inset: auto 0 0; display: grid; justify-items: start; gap: 0.25rem; padding: 3rem 1.5rem 1.25rem; background: linear-gradient(transparent, rgb(8 8 10 / 0.92)); }
+  .star__text strong { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 600; }
+  .badge { padding: 0.15rem 0.6rem; border: 1px solid rgb(201 169 98 / 0.45); border-radius: 999px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); }
+  .filters { display: flex; gap: 0.4rem; margin-top: 2rem; flex-wrap: wrap; }
+  .filters button { padding: 0.45rem 0.9rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: transparent; color: var(--color-muted); cursor: pointer; }
+  .filters button[aria-pressed="true"] { color: var(--color-accent); background: var(--color-accent-light); }
+  .grid { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.5rem; }
+  .grid img { aspect-ratio: 16 / 10; margin-bottom: 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .grid strong { display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+  .grid span { font-size: 0.85rem; color: var(--color-muted); }
+  a:hover strong { color: var(--color-accent); }
+  @media (max-width: 640px) { .star img { aspect-ratio: 4 / 3; } }
+</style>

@@ -19,8 +19,10 @@ const { close, prev, next } = Astro.props;
 
 <script>
   const box = document.querySelector<HTMLDialogElement>("dialog.lightbox");
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")];
-  if (box && links.length) {
+  const all = [...document.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")];
+  if (box && all.length) {
+    // Las flechas recorren solo las imágenes del mismo grupo (valor de data-lightbox).
+    let links = all;
     const img = box.querySelector("img")!;
     const count = box.querySelector("p")!;
     let at = 0;
@@ -29,12 +31,14 @@ const { close, prev, next } = Astro.props;
       img.src = links[at].href;
       img.alt = links[at].querySelector("img")?.alt ?? "";
       count.textContent = `${at + 1} / ${links.length}`;
+      box.classList.toggle("lightbox--one", links.length < 2);
     };
-    links.forEach((a, i) =>
+    all.forEach((a) =>
       a.addEventListener("click", (e) => {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
-        show(i);
+        links = all.filter((x) => x.dataset.lightbox === a.dataset.lightbox);
+        show(links.indexOf(a));
         box.showModal();
         document.documentElement.style.overflow = "hidden";
       })
@@ -70,6 +74,7 @@ const { close, prev, next } = Astro.props;
   .lightbox__prev, .lightbox__next { top: calc(50% - 1.5rem); }
   .lightbox__prev { left: 0.5rem; }
   .lightbox__next { right: 0.5rem; }
+  .lightbox--one .lightbox__prev, .lightbox--one .lightbox__next, .lightbox--one p { display: none; }
   p { position: absolute; bottom: 0.75rem; margin: 0; color: var(--color-muted); font-size: 0.85rem; }
   @media (max-width: 640px) {
     .lightbox img { max-width: 100%; }

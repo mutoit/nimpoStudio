@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/app.css";
 import { site } from "../lib/site";
 import AnalyticsHead from "./AnalyticsHead.astro";
 import ConsentBanner from "./ConsentBanner.astro";
@@ -18,6 +19,8 @@ type Props = {
 
 const { title, description = site.description, image, lang } = Astro.props;
 const currentLang = lang ?? getLangFromUrl(Astro.url);
+// La web pública ocupa la pantalla (styles/app.css); el admin conserva el scroll normal.
+const isApp = !Astro.url.pathname.startsWith("/admin");
 const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image ?? "/favicon.svg", site.url).href;
@@ -80,7 +83,7 @@ const ogLocale = localeMap[currentLang] ?? "es_ES";
     <AnalyticsHead />
     <StructuredData lang={currentLang} />
   </head>
-  <body>
+  <body class:list={{ app: isApp }}>
     <Header lang={currentLang} />
     <main class="main">
       <slot />

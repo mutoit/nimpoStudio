@@ -22,7 +22,7 @@ const showFilters = new Set(games.map((g) => g.status)).size > 1;
 ---
 
 <Layout title={t("navGames")} description={t("siteDescription")} lang={lang}>
-  <div class="container page">
+  <div class="container page fill">
     <h1>{t("navGames")}</h1>
 
     <a class="star" href={href(star.slug)} data-status={star.status}>
@@ -87,4 +87,12 @@ const showFilters = new Set(games.map((g) => g.status)).size > 1;
   .grid span { font-size: 0.85rem; color: var(--color-muted); }
   a:hover strong { color: var(--color-accent); }
   @media (max-width: 640px) { .star img { aspect-ratio: 4 / 3; } }
+
+  @media (min-width: 1100px) and (min-height: 560px) {
+    .page { display: flex; flex-direction: column; padding-block: 1.25rem; overflow: auto; }
+    h1 { margin-bottom: 0.75rem; }
+    .star { flex: 1 0 60%; min-height: 0; }
+    .star img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .grid { flex-shrink: 0; }
+  }
 </style>

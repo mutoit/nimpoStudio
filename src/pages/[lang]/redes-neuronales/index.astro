@@ -14,7 +14,7 @@ const c = copy[lang];
 ---
 
 <Layout title={t("navNeural")} description={t("siteDescription")} lang={lang}>
-  <div class="container page">
+  <div class="container page fill">
     <h1>{t("navNeural")}</h1>
     <a class="star" href={localizePath("/redes-neuronales/latido", lang)}>
       <img src="/images/redes/latido/galaxia.jpg" alt={c.alt} />
@@ -35,4 +35,11 @@ const c = copy[lang];
   strong { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 600; }
   .star:hover strong { color: var(--color-accent); }
   @media (max-width: 640px) { img { aspect-ratio: 4 / 5; } }
+
+  @media (min-width: 1100px) and (min-height: 560px) {
+    .page { display: flex; flex-direction: column; padding-block: 1.25rem; }
+    h1 { margin-bottom: 0.75rem; }
+    .star { flex: 1; min-height: 0; }
+    .star img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  }
 </style>

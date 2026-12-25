@@ -173,4 +173,13 @@ const contactHref = localizePath("/contacto", lang);
       align-items: center;
     }
   }
+
+  @media (min-width: 1100px) and (min-height: 560px) {
+    .page { flex: 1; display: flex; align-items: center; padding: 0; }
+    .page .container { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3vw; align-items: center; }
+    .hero { max-width: none; text-align: left; margin: 0; }
+    .hero__lead { margin-inline: 0; }
+    .hero__actions { justify-content: flex-start; }
+    .hero-nl { margin: 0; max-width: 28rem; }
+  }
 </style>

@@ -1,0 +1,94 @@
+---
+// Ficha de un proyecto sin scroll: índice a la izquierda y un apartado a la vista.
+// El slot son <article data-chapter> con .txt y/o .pics, en el orden de `tabs`.
+interface Props {
+  title: string;
+  subtitle: string;
+  tabs: string[];
+  back: { href: string; label: string };
+  prev: string;
+  next: string;
+}
+const { title, subtitle, tabs, back, prev, next } = Astro.props;
+---
+
+<div class="chapters fill">
+  <aside>
+    <a class="back" href={back.href}>← {back.label}</a>
+    <h1>{title}</h1>
+    <p class="sub">{subtitle}</p>
+    <nav>
+      {tabs.map((tab, i) => <button type="button" data-go={i} aria-current={i === 0 ? "true" : "false"}>{tab}</button>)}
+    </nav>
+    <slot name="side" />
+    <div class="step">
+      <button type="button" data-step="-1">‹ {prev}</button>
+      <button type="button" data-step="1">{next} ›</button>
+    </div>
+  </aside>
+  <div class="stage"><slot /></div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".chapters");
+  if (root) {
+    const pages = [...root.querySelectorAll<HTMLElement>("[data-chapter]")];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    let at = 0;
+    const go = (i: number) => {
+      at = (i + pages.length) % pages.length;
+      pages.forEach((p, k) => p.classList.toggle("on", k === at));
+      tabs.forEach((t, k) => t.setAttribute("aria-current", String(k === at)));
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => go(Number(t.dataset.go))));
+    root.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => go(at + Number(b.dataset.step)))
+    );
+    document.addEventListener("keydown", (e) => {
+      // Con el visor abierto, las flechas son suyas.
+      if (document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowRight") go(at + 1);
+      if (e.key === "ArrowLeft") go(at - 1);
+    });
+    go(0);
+  }
+</script>
+
+<style is:global>
+  .chapters { font-size: clamp(0.78rem, min(1.05vw, 1.85vh), 1.3rem); line-height: 1.6; }
+  .chapters h1, .chapters h2, .chapters blockquote { font-family: var(--font-display); font-weight: 600; }
+  .chapters aside { display: flex; flex-direction: column; gap: 0.1rem; padding: 2vh 1.4vw; min-height: 0; overflow: auto; }
+  .chapters .back { color: var(--color-muted); text-decoration: none; font-size: 0.8em; }
+  .chapters h1 { margin: 0.3em 0 0.2em; font-size: 2.4em; line-height: 1; }
+  .chapters .sub { margin: 0 0 2vh; color: var(--color-muted); font-size: 0.85em; }
+  .chapters nav, .chapters .step { display: none; }
+  .chapters article { padding: 1.5rem 1.25rem; }
+  .chapters h2 { margin: 0 0 1.5vh; font-size: 2.2em; line-height: 1.1; }
+  .chapters p { margin: 0 0 0.8em; }
+  .chapters ul { margin: 0; padding-left: 1.1em; }
+  .chapters li { margin: 0.45em 0; }
+  .chapters .lead { color: var(--color-accent); }
+  .chapters blockquote { margin: 1em 0; padding-left: 1em; border-left: 2px solid var(--color-accent); font-size: 1.3em; line-height: 1.4; }
+  .chapters cite { display: block; margin-top: 0.7em; font: 400 0.52em var(--font-body); text-transform: uppercase; letter-spacing: 0.11em; color: var(--color-muted); }
+  .chapters .pics { display: grid; gap: 1rem; }
+  .chapters .pics a { display: block; min-height: 0; min-width: 0; cursor: zoom-in; }
+  .chapters .pics img { width: 100%; height: 100%; object-fit: contain; }
+
+  @media (min-width: 1100px) and (min-height: 560px) {
+    .chapters { display: grid; grid-template-columns: minmax(13rem, 17vw) minmax(0, 1fr); }
+    .chapters aside { border-right: 1px solid var(--color-border); }
+    .chapters nav { display: flex; flex-direction: column; }
+    .chapters nav button, .chapters .step button { font: inherit; background: none; color: var(--color-muted); cursor: pointer; }
+    .chapters nav button { border: 0; border-left: 2px solid transparent; padding: 0.3em 0.8em; text-align: left; }
+    .chapters nav button:hover, .chapters .step button:hover { color: var(--color-fg); }
+    .chapters nav button[aria-current="true"] { color: var(--color-accent); border-color: var(--color-accent); background: var(--color-accent-light); }
+    .chapters .step { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 1vh; }
+    .chapters .step button { flex: 1; padding: 0.3em; border: 1px solid var(--color-border); border-radius: var(--radius); }
+    .chapters .stage { min-height: 0; min-width: 0; }
+    .chapters article { display: none; height: 100%; padding: 0; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); grid-template-rows: minmax(0, 1fr); }
+    .chapters article.on { display: grid; }
+    .chapters .txt { align-self: center; max-height: 100%; min-height: 0; overflow: auto; padding: 2vh 2.2vw; }
+    .chapters .pics { grid-auto-rows: minmax(0, 1fr); gap: 1.5vh; min-height: 0; min-width: 0; padding: 2vh 1.2vw; }
+    .chapters .pics--all { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

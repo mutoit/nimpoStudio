@@ -483,4 +483,22 @@ const labels = {
   .recovery {
     margin-top: 0.5rem;
   }
+
+  @media (min-width: 1100px) and (min-height: 560px) {
+    .account.container { max-width: none; margin-block: auto; padding-block: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2vw; align-items: start; }
+    .account .hero { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+    .account .banner { grid-column: 2 / -1; grid-row: 1; }
+    .account [data-login], .account [data-panel] { grid-column: 2; grid-row: 2; margin: 0; }
+    .account .recovery { grid-column: 3; grid-row: 2; margin: 0; }
+    .account .recovery .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .account > *, .account .form > * { min-width: 0; }
+    .account input, .account textarea { max-width: 100%; width: 100%; box-sizing: border-box; }
+    .account .recovery .form > :nth-last-child(-n + 2) { grid-column: 1 / -1; }
+  }
+
+  /* :global: los botones de los pedidos se crean desde el script. */
+  :global(.account .btn) { min-height: 2.6rem; padding: 0.55rem 1.1rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: var(--color-fg); font: inherit; cursor: pointer; }
+  :global(.account .btn--sm) { min-height: 2.1rem; padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+  :global(.account .btn--gold) { border-color: rgb(201 169 98 / 0.35); background: var(--color-accent-light); color: var(--color-accent); }
+  :global(.account .btn--gold:hover) { background: rgb(201 169 98 / 0.2); }
 </style>

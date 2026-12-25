@@ -37,3 +37,7 @@ lib-live.json
 lib-page.html
 lib.html
 music-page.html
+
+# Pruebas locales: pueden llevar datos de licencias o del catálogo (repo público)
+*.tmp
+tmp-*

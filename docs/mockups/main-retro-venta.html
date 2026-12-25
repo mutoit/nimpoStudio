@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nimpo — mockup retro · clases</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6e2b8;
+      --ink: #2a160c;
+      --dim: #6d5138;
+      --gold: #f0c36a;
+      --red: #d13838;
+      --leaf: #2f7a3a;
+      --screen: #16324f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      color: var(--ink);
+      font-family: "Pixelify Sans", sans-serif;
+      overflow: hidden;
+      background: repeating-linear-gradient(90deg, #2c1a0e 0 18px, #3d2614 18px 36px, #2a180c 36px 40px);
+    }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+
+    .app {
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(11rem, 15vw) minmax(0, 1fr) minmax(16rem, 24vw);
+      grid-template-rows: auto 1fr auto;
+      padding: 1vh 0.8vw;
+      gap: 0.8vh 0.7vw;
+    }
+    .hud, .commands { grid-column: 1 / -1; }
+    .hud, .commands, .panel, .bezel {
+      border: 5px solid #1a0e08;
+      box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 7px #6a4324;
+      background: var(--paper);
+    }
+    .hud, .commands {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8vh 1vw;
+    }
+    .logo {
+      margin: 0;
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(0.62rem, 0.9vw, 1.15rem);
+      line-height: 1.45;
+    }
+    .rec { color: var(--red); font-weight: 700; font-size: clamp(1.05rem, 1.3vw, 1.8rem); }
+
+    .panel { min-height: 0; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .panel h2 {
+      margin: 0;
+      padding: 0.8vh 0.7vw 0.3vh;
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(0.5rem, 0.62vw, 0.78rem);
+    }
+    .classes { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+    .cls {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4vw;
+      padding: 0 0.7vw;
+      border: 0;
+      border-top: 3px solid rgba(26, 14, 8, 0.25);
+      background: transparent;
+      text-align: left;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 1.25vw, 1.7rem);
+    }
+    .cls em { font-style: normal; color: var(--dim); }
+    .cls.on { background: #f7c948; }
+    .jump {
+      margin: 0.6vh;
+      border: 4px solid #1a0e08;
+      background: var(--ink);
+      color: var(--gold);
+      font-weight: 700;
+      padding: 0.7vh 0.4vw;
+    }
+
+    .board { min-height: 0; display: grid; grid-template-rows: auto 1fr; position: relative; }
+    .board header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.7vh 0.8vw;
+      border-bottom: 4px solid #1a0e08;
+    }
+    .board h2 {
+      margin: 0;
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(0.62rem, 0.9vw, 1.15rem);
+    }
+    .board header p { margin: 0; color: var(--dim); font-weight: 600; }
+    .grid {
+      overflow: auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+      align-content: start;
+    }
+    .tile {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.45vw;
+      align-items: center;
+      min-height: clamp(3.6rem, 7vh, 5.6rem);
+      padding: 0 0.6vw;
+      border: 0;
+      border-bottom: 3px solid rgba(26, 14, 8, 0.16);
+      border-right: 3px solid rgba(26, 14, 8, 0.16);
+      background: transparent;
+      text-align: left;
+      font-weight: 600;
+      font-size: clamp(1rem, 1.15vw, 1.45rem);
+    }
+    .tile.on { background: #f7c948; }
+    .play, .buy {
+      border: 3px solid #1a0e08;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 700;
+    }
+    .play { width: 2.2em; height: 2.2em; }
+    .buy { padding: 0.45vh 0.45vw; background: var(--leaf); color: #f3ffe9; }
+    .tile.soon .buy { background: transparent; color: var(--red); }
+    .nm b { display: block; line-height: 1.1; }
+    .nm i { display: block; font-style: normal; color: var(--dim); font-size: 0.86em; }
+    .tile.on .nm i { color: var(--ink); }
+
+    .bezel { min-height: 0; background: var(--screen); padding: 0.6vh; display: grid; }
+    .crt {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(#8fd0ff 0 38%, #2f6ea8 38% 62%, #214428 62% 100%);
+    }
+    .crt::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 4px);
+      pointer-events: none;
+    }
+    .sun {
+      position: absolute;
+      top: 8%;
+      right: 10%;
+      width: 18%;
+      aspect-ratio: 1;
+      background: #ffe27a;
+      border: 4px solid #1a0e08;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    @keyframes bob { 50% { transform: translateY(6px); } }
+    .ground {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 22%;
+      background: repeating-linear-gradient(90deg, #8a5a32 0 16px, #6d4424 16px 32px);
+      border-top: 5px solid #1a0e08;
+    }
+    .tree { position: absolute; left: 8%; bottom: 18%; width: 28%; height: 46%; }
+    .trunk {
+      position: absolute; left: 42%; bottom: 0; width: 16%; height: 48%;
+      background: #5a3418; border: 4px solid #1a0e08;
+    }
+    .canopy {
+      position: absolute; left: 0; width: 100%; height: 28%;
+      background: #3e8f4a; border: 4px solid #1a0e08;
+      transform-origin: center bottom;
+      animation: grow 2.8s ease-in-out infinite;
+    }
+    .canopy.c2 { bottom: 34%; animation-delay: 0.4s; background: #2f7a3a; }
+    .canopy.c3 { bottom: 54%; height: 24%; animation-delay: 0.9s; }
+    @keyframes grow {
+      0% { transform: scale(0.3); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .horse {
+      position: absolute;
+      left: 38%;
+      bottom: 16%;
+      width: 34%;
+      height: 28%;
+      animation: pace 0.45s steps(2) infinite;
+    }
+    @keyframes pace { 50% { transform: translateY(-5px); } }
+    .body { position: absolute; left: 18%; top: 28%; width: 58%; height: 42%; background: #6b3e22; border: 4px solid #1a0e08; }
+    .neck { position: absolute; right: 16%; top: 8%; width: 22%; height: 36%; background: #6b3e22; border: 4px solid #1a0e08; transform: skewX(-12deg); }
+    .head { position: absolute; right: 2%; top: 0; width: 28%; height: 24%; background: #f4d2b0; border: 4px solid #1a0e08; }
+    .mane { position: absolute; right: 22%; top: 0; width: 10%; height: 40%; background: #f0c36a; border: 3px solid #1a0e08; }
+    .leg { position: absolute; bottom: 0; width: 10%; height: 36%; background: #3a2414; border: 3px solid #1a0e08; }
+    .leg.a { left: 24%; }
+    .leg.b { left: 40%; height: 30%; }
+    .leg.c { left: 58%; }
+    .leg.d { left: 72%; height: 30%; }
+    .crystal {
+      position: absolute;
+      right: 8%;
+      bottom: 24%;
+      width: 12%;
+      height: 18%;
+      background: linear-gradient(#d7fff4, #3ecfb2);
+      border: 4px solid #1a0e08;
+      clip-path: polygon(50% 0, 100% 70%, 50% 100%, 0 70%);
+      animation: gem 2.4s ease-in-out infinite;
+    }
+    @keyframes gem {
+      0% { transform: translateY(10px) scale(0.45); opacity: 0.4; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .note {
+      position: absolute;
+      bottom: 42%;
+      font-size: clamp(1rem, 1.6vw, 2rem);
+      animation: fly 2.6s linear infinite;
+    }
+    .note.a { left: 46%; }
+    .note.b { left: 58%; animation-delay: 0.9s; color: var(--red); }
+    @keyframes fly {
+      0% { transform: translate(0, 8px); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(6vw, -8vh); opacity: 0; }
+    }
+    .bubble {
+      position: absolute;
+      left: 4%;
+      top: 6%;
+      max-width: 58%;
+      background: var(--paper);
+      border: 4px solid #1a0e08;
+      padding: 0.5vh 0.5vw;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.05vw, 1.35rem);
+      z-index: 1;
+    }
+    .bubble small { display: block; font-weight: 500; color: var(--dim); }
+
+    .commands { gap: 0.7vw; }
+    .commands p { margin: 0; font-weight: 700; font-size: clamp(1rem, 1.3vw, 1.8rem); }
+    .commands button {
+      background: var(--ink);
+      color: var(--paper);
+      border: 4px solid #1a0e08;
+      padding: 0.9vh 1vw;
+      font-weight: 700;
+      font-size: clamp(1rem, 1.15vw, 1.5rem);
+    }
+    .commands .pay { background: var(--leaf); color: #f3ffe9; }
+    .commands button:disabled { opacity: 0.4; cursor: default; }
+
+    .sheet {
+      position: absolute;
+      left: 0.8vw;
+      bottom: 1vh;
+      width: min(30rem, calc(100% - 1.6vw));
+      background: var(--paper);
+      border: 5px solid #1a0e08;
+      box-shadow: 8px 8px 0 #1a0e08;
+      padding: 1vh 0.8vw;
+      z-index: 3;
+    }
+    .sheet h3 { margin: 0 0 0.4vh; font-family: "Press Start 2P", monospace; font-size: clamp(0.55rem, 0.7vw, 0.85rem); }
+    .sheet p { margin: 0 0 0.8vh; }
+    .files { display: flex; flex-wrap: wrap; gap: 0.4vw; margin-bottom: 0.8vh; }
+    .files span { background: var(--ink); color: var(--gold); padding: 0.25vh 0.45vw; }
+    .sheet .actions { display: flex; gap: 0.5vw; }
+    .sheet .actions button { flex: 1; border: 4px solid #1a0e08; background: var(--ink); color: var(--paper); font-weight: 700; padding: 0.7vh; }
+    .hidden { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+    @media (max-width: 1100px), (max-height: 680px) {
+      body { overflow: auto; }
+      .app { height: auto; min-height: 100dvh; grid-template-columns: 1fr; grid-template-rows: auto auto auto auto auto; }
+      .hud, .commands { grid-column: auto; }
+      .classes { flex-direction: row; overflow: auto; }
+      .cls { min-width: 8rem; }
+      .bezel { min-height: 42vh; }
+      .grid { min-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <h1 class="logo">NIMPO SAMPLE SHOP</h1>
+      <div class="rec">REC ● hay una pieza en el horno</div>
+    </header>
+
+    <nav class="panel" aria-label="Clases de samples">
+      <h2>CLASES</h2>
+      <div class="classes" id="classes"></div>
+      <button class="jump" type="button" id="jump">Ir a Pulso</button>
+    </nav>
+
+    <section class="board panel" aria-label="Samples">
+      <header>
+        <h2 id="cat-name">NATURALEZA</h2>
+        <p id="cat-meta"></p>
+      </header>
+      <div class="grid" id="grid"></div>
+      <div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <h3 id="sheet-title"></h3>
+        <p id="sheet-copy"></p>
+        <div class="files" id="sheet-files"></div>
+        <div class="actions">
+          <button type="button" id="sheet-ok">Llevarme el zip</button>
+          <button type="button" id="sheet-close">Seguir mirando</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="bezel" aria-label="La pieza se está armando">
+      <div class="crt">
+        <div class="bubble">
+          <span id="bubble-title">Crece un sample</span>
+          <small id="bubble-sub">El caballo trae notas. El cristal es Pulso.</small>
+        </div>
+        <div class="sun" aria-hidden="true"></div>
+        <div class="tree" aria-hidden="true">
+          <i class="canopy c3"></i>
+          <i class="canopy c2"></i>
+          <i class="canopy"></i>
+          <i class="trunk"></i>
+        </div>
+        <div class="horse" aria-hidden="true">
+          <i class="mane"></i>
+          <i class="neck"></i>
+          <i class="head"></i>
+          <i class="body"></i>
+          <i class="leg a"></i>
+          <i class="leg b"></i>
+          <i class="leg c"></i>
+          <i class="leg d"></i>
+        </div>
+        <i class="crystal" aria-hidden="true"></i>
+        <span class="note a" aria-hidden="true">♪</span>
+        <span class="note b" aria-hidden="true">♫</span>
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+    </aside>
+
+    <footer class="commands">
+      <p id="picked">Elige un sample del mostrador</p>
+      <button type="button" id="btn-play" disabled>Oír</button>
+      <button type="button" id="btn-stop" disabled>Parar</button>
+      <button type="button" class="pay" id="btn-pay" disabled>Pagar</button>
+    </footer>
+  </div>
+
+  <script>
+    const classes = [
+      { id: "naturaleza", name: "Naturaleza", n: 36, a: ["Bosque", "Marea", "Cueva", "Río", "Hoja", "Lluvia", "Musgo", "Raíz", "Bruma", "Nido"], b: ["hondo", "lento", "seco", "de noche", "abierto", "lejano"], stems: ["Ambiente", "Hojas", "Aire"] },
+      { id: "mistico", name: "Místico", n: 34, a: ["Umbral", "Velo", "Salmo", "Cáliz", "Eco", "Lámpara", "Ceniza", "Aura", "Nimbo", "Oración"], b: ["tenue", "bajo", "largo", "hueco", "quieto", "primero"], stems: ["Voz", "Pad", "Campana"] },
+      { id: "abstracto", name: "Abstracto", n: 32, a: ["Plano", "Corte", "Grano", "Vacío", "Eje", "Mancha", "Trazo", "Polvo", "Forma", "Giro"], b: ["corto", "sucio", "limpio", "doble", "roto", "fino"], stems: ["Textura", "Grano", "Cola"] },
+      { id: "electronico", name: "Electrónico", n: 40, a: ["Pulso", "Red", "Bit", "Neon", "Click", "Fase", "Modular", "Gate", "Delay", "Arp"], b: ["duro", "corto", "en 5", "seco", "ancho", "bajo"], stems: ["Drums", "Bajo", "Lead", "Fx"] },
+      { id: "salvaje", name: "Salvaje", n: 30, a: ["Colmillo", "Garra", "Estepa", "Furia", "Manada", "Zarza", "Aullido", "Caza", "Tromba", "Piel"], b: ["cerca", "lejos", "seco", "rojo", "noche", "solo"], stems: ["Golpe", "Grito", "Sala"] },
+      { id: "bruto", name: "Bruto", n: 28, a: ["Golpe", "Hierro", "Yunque", "Losas", "Machaque", "Bloque", "Peso", "Grieta", "Maza", "Ruido"], b: ["1", "2", "seco", "largo", "bajo", "doble"], stems: ["Cuerpo", "Sala", "Hierro"] }
+    ];
+    const tracks = [];
+    const seen = new Set();
+    for (const c of classes) {
+      for (let i = 0; i < c.n; i++) {
+        let title = `${c.a[Math.floor(i / c.b.length) % c.a.length]} ${c.b[i % c.b.length]}`;
+        if (c.id === "electronico" && i === 0) title = "Pulso";
+        if (seen.has(title)) title = `${title} II`;
+        seen.add(title);
+        const sec = 10 + ((i * 5) % 21);
+        tracks.push({
+          id: `${c.id}-${i}`,
+          title, cat: c.id, sec,
+          time: `0:${String(sec).padStart(2, "0")}`,
+          price: 3 + ((i * 7) % 4),
+          stems: c.stems,
+          soon: c.id === "electronico" && i === 0
+        });
+      }
+    }
+
+    const classBox = document.getElementById("classes");
+    const grid = document.getElementById("grid");
+    let current = "naturaleza";
+    let selected = null;
+    let playing = false;
+
+    classes.forEach((c) => classBox.append(clsButton(c.id, c.name, c.n)));
+    classBox.append(clsButton("todas", "Todas", tracks.length));
+
+    function clsButton(id, name, n) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cls";
+      b.dataset.id = id;
+      const label = document.createElement("span");
+      label.textContent = name;
+      const count = document.createElement("em");
+      count.textContent = String(n);
+      b.append(label, count);
+      b.addEventListener("click", () => show(id));
+      return b;
+    }
+
+    function show(id, keepScroll) {
+      current = id;
+      const top = keepScroll ? grid.scrollTop : 0;
+      document.querySelectorAll(".cls").forEach((el) => el.classList.toggle("on", el.dataset.id === id));
+      const c = classes.find((x) => x.id === id);
+      document.getElementById("cat-name").textContent = (c ? c.name : "Todas").toUpperCase();
+      const list = id === "todas" ? tracks : tracks.filter((t) => t.cat === id);
+      document.getElementById("cat-meta").textContent = `${list.length} en esta clase`;
+      grid.replaceChildren();
+      const still = list.some((t) => t.id === selected);
+      if (!still) {
+        selected = null;
+        playing = false;
+      }
+      list.forEach((t) => grid.append(tile(t)));
+      syncBar();
+      grid.scrollTop = top;
+    }
+
+    function tile(t) {
+      const row = document.createElement("div");
+      row.className = "tile" + (t.soon ? " soon" : "") + (selected === t.id ? " on" : "");
+      const play = document.createElement("button");
+      play.className = "play";
+      play.type = "button";
+      play.textContent = t.soon ? "·" : "▶";
+      play.disabled = !!t.soon;
+      const nm = document.createElement("div");
+      nm.className = "nm";
+      const title = document.createElement("b");
+      title.textContent = t.title;
+      const sub = document.createElement("i");
+      sub.textContent = t.soon ? "en el horno" : t.time;
+      nm.append(title, sub);
+      const buy = document.createElement("button");
+      buy.className = "buy";
+      buy.type = "button";
+      buy.textContent = t.soon ? "REC" : `${t.price} G`;
+      buy.disabled = !!t.soon;
+      row.append(play, nm, buy);
+      if (!t.soon) {
+        row.addEventListener("click", () => pick(t));
+        play.addEventListener("click", (e) => { e.stopPropagation(); pick(t); start(); });
+        buy.addEventListener("click", (e) => { e.stopPropagation(); pick(t); pay(); });
+      }
+      return row;
+    }
+
+    function trackById(id) { return tracks.find((t) => t.id === id); }
+
+    function pick(t) {
+      selected = t.id;
+      playing = false;
+      show(current, true);
+    }
+
+    function syncBar() {
+      const t = selected ? trackById(selected) : null;
+      const playBtn = document.getElementById("btn-play");
+      const stopBtn = document.getElementById("btn-stop");
+      const payBtn = document.getElementById("btn-pay");
+      const picked = document.getElementById("picked");
+      if (!t || t.soon) {
+        picked.textContent = t ? "Pulso todavía se está haciendo" : "Elige un sample del mostrador";
+        playBtn.disabled = true;
+        stopBtn.disabled = true;
+        payBtn.disabled = true;
+        payBtn.textContent = "Pagar";
+        return;
+      }
+      picked.textContent = playing ? `Sonando ${t.title}` : `${t.title} · ${t.time}`;
+      playBtn.disabled = playing;
+      stopBtn.disabled = !playing;
+      payBtn.disabled = false;
+      payBtn.textContent = `Pagar ${t.price} G`;
+      document.getElementById("bubble-title").textContent = playing ? "Lo oyes y el bosque sigue" : "Crece un sample";
+      document.getElementById("bubble-sub").textContent = playing
+        ? `${t.title} suena. Pulso no se detiene.`
+        : "El caballo trae notas. El cristal es Pulso.";
+    }
+
+    function start() {
+      if (!selected || trackById(selected).soon) return;
+      playing = true;
+      syncBar();
+    }
+    function pay() {
+      const t = trackById(selected);
+      if (!t || t.soon) return;
+      document.getElementById("sheet-title").textContent = "Intercambio hecho";
+      document.getElementById("sheet-copy").textContent = `${t.title} · ${t.price} G · los stems ya son tuyos.`;
+      const box = document.getElementById("sheet-files");
+      box.replaceChildren();
+      t.stems.forEach((name) => {
+        const s = document.createElement("span");
+        s.textContent = `${name}.wav`;
+        box.append(s);
+      });
+      document.getElementById("sheet").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-play").addEventListener("click", start);
+    document.getElementById("btn-stop").addEventListener("click", () => { playing = false; syncBar(); });
+    document.getElementById("btn-pay").addEventListener("click", pay);
+    document.getElementById("sheet-close").addEventListener("click", () => document.getElementById("sheet").classList.add("hidden"));
+    document.getElementById("sheet-ok").addEventListener("click", () => document.getElementById("sheet").classList.add("hidden"));
+    document.getElementById("jump").addEventListener("click", () => show("electronico"));
+    show("naturaleza");
+  </script>
+</body>
+</html>

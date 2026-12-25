@@ -1,0 +1,49 @@
+---
+import Layout from "../../../components/Layout.astro";
+import Lightbox from "../../../components/Lightbox.astro";
+import copy from "../../../data/latido.json";
+import type { Locale } from "../../../i18n/translations";
+import { useTranslations, localizePath } from "../../../lib/locale";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "es" } }, { params: { lang: "en" } }, { params: { lang: "fr" } }];
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = useTranslations(lang);
+const c = copy[lang];
+const img = (n: string) => `/images/redes/latido/${n}.jpg`;
+---
+
+<Layout title="Latido" description={c.desc} lang={lang}>
+  <article class="page">
+    <p><a class="back" href={localizePath("/redes-neuronales", lang)}>← {t("navNeural")}</a></p>
+    {c.blocks.map(([kind, v, src]: any) =>
+      kind === "h1" ? <h1>{v}</h1> :
+      kind === "h2" ? <h2>{v}</h2> :
+      kind === "p" ? <p>{v}</p> :
+      kind === "entry" ? <p class="entry">{v}</p> :
+      kind === "q" ? <blockquote>{v}<cite>{src === "plan" ? c.plan : c.author}</cite></blockquote> :
+      kind === "pair" ? <div class="pair">{v.map(([n, alt]: string[]) => <figure><a href={img(n)} data-lightbox><img src={img(n)} alt={alt} loading="lazy" /></a></figure>)}</div> :
+      <figure><a href={img(v[0])} data-lightbox><img src={img(v[0])} alt={v[1]} loading="lazy" /></a></figure>
+    )}
+  </article>
+  <Lightbox close={c.close} prev={c.prev} next={c.next} />
+</Layout>
+
+<style>
+  .page { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; line-height: 1.8; font-size: 1.05rem; }
+  .back { color: var(--color-muted); text-decoration: none; font-size: 0.9rem; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; }
+  h1 { margin: 1rem 0; font-size: clamp(2rem, 5vw, 3rem); }
+  h2 { margin: 2.75rem 0 0.75rem; font-size: 1.6rem; }
+  .entry { font-size: 1.2rem; color: var(--color-accent); line-height: 1.6; }
+  figure { margin: 2rem 0; }
+  figure a { display: block; cursor: zoom-in; }
+  img { display: block; width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius); }
+  blockquote { margin: 1.5rem 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--color-accent); font-family: var(--font-display); font-size: 1.4rem; line-height: 1.5; }
+  cite { display: block; margin-top: 0.4rem; font-family: var(--font-body, inherit); font-size: 0.75rem; font-style: normal; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-muted); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+  .pair figure { margin: 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+</style>

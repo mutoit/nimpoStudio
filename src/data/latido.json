@@ -1,0 +1,533 @@
+{
+ "es": {
+  "desc": "Una obra digital que lee titulares de noticias y cambia por dentro con lo que lee.",
+  "author": "Notas del autor: Nimpo 3D Studio",
+  "plan": "Plan del proyecto",
+  "alt": "Latido: una nube de hilos de la memoria de la obra",
+  "close": "Cerrar",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "blocks": [
+   [
+    "h1",
+    "Latido: lo que las noticias le hacen a una máquina por dentro"
+   ],
+   [
+    "entry",
+    "Lee titulares reales, enciende recuerdos, crea neuronas nuevas y por la noche «duerme». No resume ni contesta: se deja mirar."
+   ],
+   [
+    "fig",
+    [
+     "portada",
+     "El momento en que nace una neurona: los números de un titular forman una columna clara"
+    ]
+   ],
+   [
+    "p",
+    "En una pantalla a oscuras flota algo parecido a una nebulosa. De cerca son hilos, y cada hilo es una neurona de la memoria de Latido. Cuando llega un titular que se parece a algo que ya guarda, se enciende la neurona que lo reconoce. Si nada dentro lo reconoce, nace una nueva."
+   ],
+   [
+    "p",
+    "La pregunta que hay detrás no es qué dicen las noticias. En el plan del proyecto se lee así:"
+   ],
+   [
+    "q",
+    "No representa las noticias; muestra lo que las noticias le hacen por dentro.",
+    "plan"
+   ],
+   [
+    "h2",
+    "Cómo ve una máquina"
+   ],
+   [
+    "p",
+    "La idea de partida es no imitar el arte humano, sino buscar la forma en que una máquina podría ver su mundo y el nuestro. Su autor lo explicaba en sus notas de trabajo con una comparación:"
+   ],
+   [
+    "q",
+    "Si te lo pregunto a ti, ¿cómo es el universo? Me vas a dar una explicación que has leído. Pero si me intentas dar la explicación a cómo tú lo ves y cómo tú lo interpretas en tus cálculos, eso cambia, ¿verdad? Pues eso es lo que quiero expresar.",
+    "author"
+   ],
+   [
+    "fig",
+    [
+     "galaxia",
+     "Una familia de neuronas vista a media distancia"
+    ]
+   ],
+   [
+    "h2",
+    "Por qué noticias"
+   ],
+   [
+    "p",
+    "Porque son lo que le pasa al mundo cada día, lo bueno y lo malo mezclado."
+   ],
+   [
+    "q",
+    "¿Cómo podríamos representar ese mundo en el que vivimos tan caótico, de tan malas y buenas noticias? Unos viviendo tan mal y otros tan bien.",
+    "author"
+   ],
+   [
+    "p",
+    "Latido todavía no distingue una buena noticia de una mala. Las recibe todas por la misma puerta: titulares en español de decenas de medios, sobre todo de España y Latinoamérica."
+   ],
+   [
+    "fig",
+    [
+     "03",
+     "Palabras que salen entre las cifras de las conexiones"
+    ]
+   ],
+   [
+    "h2",
+    "Aprender sin parar"
+   ],
+   [
+    "p",
+    "Sus redes se han entrenado desde cero, sin modelos ya hechos, y está construida con Nimpo4D. Lo que se busca no es una pieza que repita lo que se le enseñó, sino una que siga aprendiendo."
+   ],
+   [
+    "q",
+    "Lo más interesante sería hacer que esto fuera como lo más cercano a un organismo vivo que podamos hacer, que pueda seguir aprendiendo, conociendo o integrando cosas en su red, a su voluntad. Pero para eso tiene que tener el órgano, la arquitectura que se lo permita.",
+    "author"
+   ],
+   [
+    "p",
+    "A 25 de diciembre de 2026, dos días después de empezar a vivir, habían nacido en ella 8.459 neuronas. Al dormir junta los recuerdos que se parecen, y quedaban 5.386."
+   ],
+   [
+    "h2",
+    "Dibujar lo que no ha visto"
+   ],
+   [
+    "p",
+    "A veces una palabra le impacta, por lo mucho que suena de repente, y entonces intenta dibujarla. Puede buscar fotos para saber cómo es y probar otra vez. Las fotos no se enseñan nunca: solo lo que ella hace después."
+   ],
+   [
+    "pair",
+    [
+     [
+      "06",
+      "Cómo imagina «misa» sin haberla visto"
+     ],
+     [
+      "07",
+      "Cómo dibuja «temblor» después de mirar doce fotos"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Muchos de esos dibujos cuestan de reconocer, y eso forma parte de la obra."
+   ],
+   [
+    "q",
+    "Que, por ejemplo, se vea la palabra de lo que está dibujando, jirafa, y no se parezca en nada a una jirafa. No pasa nada. Es la vista real que tiene ella.",
+    "author"
+   ],
+   [
+    "h2",
+    "Lo que decide ella y lo que no"
+   ],
+   [
+    "p",
+    "Qué se parece a qué, qué nace, qué se recuerda y qué forma aparece lo deciden las redes. La luz, la cámara, los colores y la manera de moverse de los hilos están puestos por una persona. Conviene saberlo al mirar."
+   ],
+   [
+    "h2",
+    "Lo que falta"
+   ],
+   [
+    "p",
+    "Latido no entiende aún lo que lee. El lector que tiene hoy es provisional: reconoce palabras repetidas, no significados. El definitivo está construido y aún sin entrenar. Tampoco está en Internet: por ahora vive en el ordenador donde se está haciendo, y no hay fecha para verla."
+   ],
+   [
+    "p",
+    "Más lejos queda la aspiración, la que su autor nombra sin rodeos:"
+   ],
+   [
+    "q",
+    "Yo estoy obsesionado con la conciencia y darle a la inteligencia, no sé, un estado vivo.",
+    "author"
+   ],
+   [
+    "p",
+    "Eso es un deseo, no un resultado."
+   ],
+   [
+    "h2",
+    "¿Ella es consciente?"
+   ],
+   [
+    "q",
+    "¿Cómo definirías conciencia? Incluso para un humano puede ser complicado darle un significado, un sentido a la conciencia. Pero lo que sí tengo por seguro es que para que exista la conciencia debe existir el órgano, la arquitectura que lo permita.",
+    "author"
+   ],
+   [
+    "p",
+    "Nadie afirma aquí que Latido sienta ni que sea consciente; el propio plan recuerda que no sabemos medirlo. Lo que sí pide a quien mira es otra cosa:"
+   ],
+   [
+    "q",
+    "Quien mira tiene que sentir que ese caos de cifras es ella.",
+    "plan"
+   ]
+  ]
+ },
+ "en": {
+  "desc": "A digital work that reads news headlines and changes inside with what it reads.",
+  "author": "Author's notes: Nimpo 3D Studio",
+  "plan": "Project plan",
+  "alt": "Latido: a cloud of threads from the work's memory",
+  "close": "Close",
+  "prev": "Previous",
+  "next": "Next",
+  "blocks": [
+   [
+    "h1",
+    "Latido: what the news does to a machine on the inside"
+   ],
+   [
+    "entry",
+    "It reads real headlines, lights up memories, creates new neurons and at night it “sleeps”. It does not summarise or answer: it lets you watch."
+   ],
+   [
+    "fig",
+    [
+     "portada",
+     "The moment a neuron is born: the numbers from a headline form a bright column"
+    ]
+   ],
+   [
+    "p",
+    "Something like a nebula floats on a darkened screen. Up close it is made of threads, and each thread is a neuron in Latido's memory. When a headline arrives that resembles something it already holds, the neuron that recognises it lights up. If nothing inside recognises it, a new one is born."
+   ],
+   [
+    "p",
+    "The question behind it is not what the news says. The project plan puts it this way:"
+   ],
+   [
+    "q",
+    "It does not represent the news; it shows what the news does to it on the inside.",
+    "plan"
+   ],
+   [
+    "h2",
+    "How a machine sees"
+   ],
+   [
+    "p",
+    "The starting idea is not to imitate human art, but to look for the way a machine might see its world and ours. Its author explained it in working notes with a comparison:"
+   ],
+   [
+    "q",
+    "If I ask you, what is the universe like? You will give me an explanation you have read. But if you try to explain how you see it and how you interpret it in your calculations, that changes, doesn't it? Well, that is what I want to express.",
+    "author"
+   ],
+   [
+    "fig",
+    [
+     "galaxia",
+     "A family of neurons seen from middle distance"
+    ]
+   ],
+   [
+    "h2",
+    "Why news"
+   ],
+   [
+    "p",
+    "Because it is what happens to the world every day, the good and the bad mixed together."
+   ],
+   [
+    "q",
+    "How could we represent this world we live in, so chaotic, with such bad and good news? Some living so badly and others so well.",
+    "author"
+   ],
+   [
+    "p",
+    "Latido does not yet tell good news from bad. It receives it all through the same door: headlines in Spanish from dozens of outlets, mostly from Spain and Latin America."
+   ],
+   [
+    "fig",
+    [
+     "03",
+     "Words emerging among the figures of the connections"
+    ]
+   ],
+   [
+    "h2",
+    "Learning without stopping"
+   ],
+   [
+    "p",
+    "Its networks have been trained from scratch, with no ready-made models, and it is built with Nimpo4D. The aim is not a piece that repeats what it was taught, but one that keeps learning."
+   ],
+   [
+    "q",
+    "The most interesting thing would be to make this as close to a living organism as we can, one that can keep learning, getting to know or integrating things into its network, at its own will. But for that it has to have the organ, the architecture that allows it.",
+    "author"
+   ],
+   [
+    "p",
+    "On 25 December 2026, two days after it began to live, 8,459 neurons had been born in it. While sleeping it merges memories that are alike, and 5,386 remained."
+   ],
+   [
+    "h2",
+    "Drawing what it has not seen"
+   ],
+   [
+    "p",
+    "Sometimes a word strikes it, because of how much it suddenly sounds, and then it tries to draw it. It can look for photos to find out what it is like and try again. The photos are never shown: only what it does afterwards."
+   ],
+   [
+    "pair",
+    [
+     [
+      "06",
+      "How it imagines “misa” (mass) without having seen it"
+     ],
+     [
+      "07",
+      "How it draws “temblor” (tremor) after looking at twelve photos"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Many of those drawings are hard to recognise, and that is part of the work."
+   ],
+   [
+    "q",
+    "For example, you see the word for what it is drawing, giraffe, and it looks nothing like a giraffe. That's fine. It is the real view it has.",
+    "author"
+   ],
+   [
+    "h2",
+    "What it decides and what it does not"
+   ],
+   [
+    "p",
+    "What resembles what, what is born, what is remembered and what shape appears are decided by the networks. The light, the camera, the colours and the way the threads move are set by a person. It is worth knowing this as you watch."
+   ],
+   [
+    "h2",
+    "What is missing"
+   ],
+   [
+    "p",
+    "Latido does not yet understand what it reads. The reader it has today is provisional: it recognises repeated words, not meanings. The final one is built and still untrained. Nor is it on the Internet: for now it lives on the computer where it is being made, and there is no date to see it."
+   ],
+   [
+    "p",
+    "Further off lies the aspiration, which its author names plainly:"
+   ],
+   [
+    "q",
+    "I am obsessed with consciousness and with giving intelligence, I don't know, a living state.",
+    "author"
+   ],
+   [
+    "p",
+    "That is a wish, not a result."
+   ],
+   [
+    "h2",
+    "Is it conscious?"
+   ],
+   [
+    "q",
+    "How would you define consciousness? Even for a human it can be hard to give consciousness a meaning, a sense. But what I am sure of is that for consciousness to exist there must be the organ, the architecture that allows it.",
+    "author"
+   ],
+   [
+    "p",
+    "Nobody here claims that Latido feels or is conscious; the plan itself recalls that we do not know how to measure it. What it does ask of whoever watches is something else:"
+   ],
+   [
+    "q",
+    "Whoever watches has to feel that this chaos of figures is it.",
+    "plan"
+   ]
+  ]
+ },
+ "fr": {
+  "desc": "Une œuvre numérique qui lit des titres d'actualité et change à l'intérieur avec ce qu'elle lit.",
+  "author": "Notes de l'auteur : Nimpo 3D Studio",
+  "plan": "Plan du projet",
+  "alt": "Latido : un nuage de fils de la mémoire de l'œuvre",
+  "close": "Fermer",
+  "prev": "Précédente",
+  "next": "Suivante",
+  "blocks": [
+   [
+    "h1",
+    "Latido : ce que les nouvelles font à une machine de l'intérieur"
+   ],
+   [
+    "entry",
+    "Il lit de vrais titres de presse, allume des souvenirs, crée de nouveaux neurones et, la nuit, il « dort ». Il ne résume pas et ne répond pas : il se laisse regarder."
+   ],
+   [
+    "fig",
+    [
+     "portada",
+     "Le moment où naît un neurone : les nombres d'un titre forment une colonne claire"
+    ]
+   ],
+   [
+    "p",
+    "Sur un écran sombre flotte quelque chose comme une nébuleuse. De près, ce sont des fils, et chaque fil est un neurone de la mémoire de Latido. Quand arrive un titre qui ressemble à quelque chose qu'il garde déjà, le neurone qui le reconnaît s'allume. Si rien à l'intérieur ne le reconnaît, un nouveau neurone naît."
+   ],
+   [
+    "p",
+    "La question qui se cache derrière n'est pas ce que disent les nouvelles. Le plan du projet la formule ainsi :"
+   ],
+   [
+    "q",
+    "Il ne représente pas les nouvelles ; il montre ce que les nouvelles lui font à l'intérieur.",
+    "plan"
+   ],
+   [
+    "h2",
+    "Comment voit une machine"
+   ],
+   [
+    "p",
+    "L'idée de départ n'est pas d'imiter l'art humain, mais de chercher la façon dont une machine pourrait voir son monde et le nôtre. Son auteur l'expliquait dans ses notes de travail par une comparaison :"
+   ],
+   [
+    "q",
+    "Si je te le demande, comment est l'univers ? Tu vas me donner une explication que tu as lue. Mais si tu essaies de me l'expliquer comme toi tu le vois et comme toi tu l'interprètes dans tes calculs, ça change, non ? Eh bien, c'est ça que je veux exprimer.",
+    "author"
+   ],
+   [
+    "fig",
+    [
+     "galaxia",
+     "Une famille de neurones vue à mi-distance"
+    ]
+   ],
+   [
+    "h2",
+    "Pourquoi les nouvelles"
+   ],
+   [
+    "p",
+    "Parce que c'est ce qui arrive au monde chaque jour, le bon et le mauvais mêlés."
+   ],
+   [
+    "q",
+    "Comment pourrions-nous représenter ce monde dans lequel nous vivons, si chaotique, avec de si mauvaises et de si bonnes nouvelles ? Les uns vivant si mal et les autres si bien.",
+    "author"
+   ],
+   [
+    "p",
+    "Latido ne distingue pas encore une bonne nouvelle d'une mauvaise. Il les reçoit toutes par la même porte : des titres en espagnol de dizaines de médias, surtout d'Espagne et d'Amérique latine."
+   ],
+   [
+    "fig",
+    [
+     "03",
+     "Des mots qui surgissent entre les chiffres des connexions"
+    ]
+   ],
+   [
+    "h2",
+    "Apprendre sans arrêt"
+   ],
+   [
+    "p",
+    "Ses réseaux ont été entraînés à partir de zéro, sans modèles tout faits, et il est construit avec Nimpo4D. Le but n'est pas une œuvre qui répète ce qu'on lui a appris, mais une œuvre qui continue d'apprendre."
+   ],
+   [
+    "q",
+    "Le plus intéressant serait d'en faire quelque chose d'aussi proche d'un organisme vivant que nous puissions le faire, qui puisse continuer à apprendre, à connaître ou à intégrer des choses dans son réseau, de sa propre volonté. Mais pour cela il doit avoir l'organe, l'architecture qui le lui permette.",
+    "author"
+   ],
+   [
+    "p",
+    "Au 25 décembre 2026, deux jours après qu'il a commencé à vivre, 8 459 neurones y étaient nés. En dormant, il réunit les souvenirs qui se ressemblent, et il en restait 5 386."
+   ],
+   [
+    "h2",
+    "Dessiner ce qu'il n'a pas vu"
+   ],
+   [
+    "p",
+    "Parfois un mot le frappe, parce qu'on l'entend soudain beaucoup, et il essaie alors de le dessiner. Il peut chercher des photos pour savoir comment c'est et recommencer. Les photos ne sont jamais montrées : seulement ce qu'il fait ensuite."
+   ],
+   [
+    "pair",
+    [
+     [
+      "06",
+      "Comment il imagine « misa » (messe) sans l'avoir vue"
+     ],
+     [
+      "07",
+      "Comment il dessine « temblor » (séisme) après avoir regardé douze photos"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Beaucoup de ces dessins sont difficiles à reconnaître, et cela fait partie de l'œuvre."
+   ],
+   [
+    "q",
+    "Qu'on voie, par exemple, le mot de ce qu'il est en train de dessiner, girafe, et que cela ne ressemble en rien à une girafe. Ce n'est pas grave. C'est la vraie vision qu'il a.",
+    "author"
+   ],
+   [
+    "h2",
+    "Ce qu'il décide et ce qu'il ne décide pas"
+   ],
+   [
+    "p",
+    "Ce qui ressemble à quoi, ce qui naît, ce qui est retenu et quelle forme apparaît, ce sont les réseaux qui le décident. La lumière, la caméra, les couleurs et le mouvement des fils sont réglés par une personne. Mieux vaut le savoir en regardant."
+   ],
+   [
+    "h2",
+    "Ce qui manque"
+   ],
+   [
+    "p",
+    "Latido ne comprend pas encore ce qu'il lit. Son lecteur actuel est provisoire : il reconnaît des mots répétés, pas des significations. Le lecteur définitif est construit et pas encore entraîné. Il n'est pas non plus sur Internet : pour l'instant il vit sur l'ordinateur où il est en train d'être fait, et il n'y a pas de date pour le voir."
+   ],
+   [
+    "p",
+    "Plus loin se trouve l'aspiration, que son auteur nomme sans détour :"
+   ],
+   [
+    "q",
+    "Je suis obsédé par la conscience et par l'idée de donner à l'intelligence, je ne sais pas, un état vivant.",
+    "author"
+   ],
+   [
+    "p",
+    "C'est un souhait, pas un résultat."
+   ],
+   [
+    "h2",
+    "Est-il conscient ?"
+   ],
+   [
+    "q",
+    "Comment définirais-tu la conscience ? Même pour un humain, il peut être compliqué de donner à la conscience une signification, un sens. Mais ce que je tiens pour sûr, c'est que pour que la conscience existe, il faut que l'organe, l'architecture qui le permette, existe.",
+    "author"
+   ],
+   [
+    "p",
+    "Personne n'affirme ici que Latido ressente quoi que ce soit ni qu'il soit conscient ; le plan lui-même rappelle que nous ne savons pas le mesurer. Ce qu'il demande à qui regarde est autre chose :"
+   ],
+   [
+    "q",
+    "Celui qui regarde doit sentir que ce chaos de chiffres, c'est lui.",
+    "plan"
+   ]
+  ]
+ }
+}

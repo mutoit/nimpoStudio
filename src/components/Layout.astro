@@ -3,6 +3,7 @@ import "../styles/global.css";
 import "../styles/app.css";
 import { site } from "../lib/site";
 import AnalyticsHead from "./AnalyticsHead.astro";
+import NewsletterPopup from "./NewsletterPopup.astro";
 import ConsentBanner from "./ConsentBanner.astro";
 import StructuredData from "./StructuredData.astro";
 import Header from "./Header.astro";
@@ -90,6 +91,7 @@ const ogLocale = localeMap[currentLang] ?? "es_ES";
     </main>
     <Footer lang={currentLang} />
     <ConsentBanner lang={currentLang} />
+    {isApp && !Astro.url.pathname.includes("/contacto") && <NewsletterPopup lang={currentLang} />}
   </body>
 </html>
 

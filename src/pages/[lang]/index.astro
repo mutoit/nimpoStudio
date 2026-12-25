@@ -1,7 +1,6 @@
 ---
 import Layout from "../../components/Layout.astro";
 import PageFrame from "../../components/PageFrame.astro";
-import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { site } from "../../lib/site";
 import type { Locale } from "../../i18n/translations";
 import { useTranslations, localizePath } from "../../lib/locale";
@@ -15,43 +14,62 @@ const t = useTranslations(lang);
 
 const libraryHref = localizePath("/biblioteca", lang);
 const contactHref = localizePath("/contacto", lang);
+const texts = {
+  es: ["Una obra digital que lee noticias y cambia con ellas.", "Plugins, apps y herramientas del estudio.", "Tarsis, una aventura espacial en desarrollo.", "Composiciones propias, con licencias."],
+  en: ["A digital work that reads the news and changes with it.", "Plugins, apps and tools from the studio.", "Tarsis, a space adventure in development.", "Original compositions, available under licence."],
+  fr: ["Une œuvre numérique qui lit l'actualité et change avec elle.", "Plugins, applis et outils du studio.", "Tarsis, une aventure spatiale en développement.", "Compositions originales, avec licences."],
+}[lang];
+const sections = [
+  { href: "/redes-neuronales", title: t("navNeural"), img: "/images/redes/latido/galaxia.jpg" },
+  { href: "/catalogo", title: t("navCatalog"), img: "/images/logo-nimpo.png" },
+  { href: "/videojuegos", title: t("navGames"), img: "/images/juegos/tarsis/01.jpg" },
+  { href: "/biblioteca", title: t("navLibrary"), img: "/images/music/deep-in-the-forest.jpg" },
+].map((section, i) => ({ ...section, text: texts[i] }));
 ---
 
 <Layout title={site.name} description={t("siteDescription")} lang={lang}>
   <PageFrame lang={lang}>
-    <div class="page">
-      <section class="section section--pad">
-        <div class="container">
-          <header class="hero prose">
-            <p class="hero__eyebrow">{t("siteTagline")}</p>
-            <h1 class="hero__title">{site.name}</h1>
-            <p class="hero__lead">{t("siteDescription")}</p>
-            <div class="hero__actions">
-              <a href={libraryHref} class="btn btn--primary">{t("homeLibrary")}</a>
-              <a href={contactHref} class="btn btn--ghost">{t("homeContact")}</a>
-            </div>
-          </header>
-
-          <div class="hero-nl">
-            <NewsletterSignup lang={lang} variant="hero" />
+    <div class="home">
+      <header class="intro">
+        <div>
+          <p class="intro__eyebrow">{t("siteTagline")}</p>
+          <h1>{site.name}</h1>
+          <p class="intro__lead">{t("siteDescription")}</p>
+          <div class="intro__actions">
+            <a href={libraryHref} class="btn btn--primary">{t("homeLibrary")}</a>
+            <a href={contactHref} class="btn btn--ghost">{t("homeContact")}</a>
           </div>
         </div>
-      </section>
+      </header>
+
+      <ul class="sections">
+        {sections.map((section) => (
+          <li>
+            <a href={localizePath(section.href, lang)}>
+              <img src={section.img} alt="" />
+              <strong>{section.title}</strong>
+              <span>{section.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </PageFrame>
 </Layout>
 
 <style>
-  .page {
-    padding-block: 0 4rem;
+  .home {
+    width: 100%;
+    padding: 1.5rem 1rem 2rem;
   }
 
-  .hero {
-    text-align: center;
-    margin-inline: auto;
+  .intro {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
   }
 
-  .hero__eyebrow {
+  .intro__eyebrow {
     margin: 0;
     font-size: 0.75rem;
     font-weight: 600;
@@ -60,126 +78,116 @@ const contactHref = localizePath("/contacto", lang);
     color: var(--color-accent);
   }
 
-  .hero__title {
-    margin: 0.75rem 0 0;
+  h1 {
+    margin: 0.5rem 0 0;
     font-family: var(--font-display);
-    font-size: clamp(2rem, 8vw, 3.75rem);
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 500;
     line-height: 1.05;
-    letter-spacing: 0.02em;
   }
 
-  .hero__lead {
-    margin: 1.25rem auto 0;
-    max-width: 34rem;
-    font-size: 1.05rem;
+  .intro__lead {
+    max-width: 36rem;
+    margin: 0.75rem 0 0;
     font-weight: 300;
-    line-height: 1.7;
     color: var(--color-muted);
   }
 
-  .hero__actions {
+  .intro__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.75rem;
-    margin-top: 2rem;
-  }
-
-  .hero-nl {
-    margin-top: 2.75rem;
-    margin-inline: auto;
-    max-width: 28rem;
+    margin-top: 1.25rem;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 0.65rem 1.35rem;
+    min-height: 2.6rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    font-size: 0.85rem;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: opacity 0.2s, background 0.2s, border-color 0.2s;
-    min-height: 2.75rem;
-    touch-action: manipulation;
-  }
-
-  @media (max-width: 720px) {
-    .page {
-      padding-block: 0 2rem;
-    }
-
-    .hero-nl {
-      margin-top: 2rem;
-      max-width: none;
-      padding-inline: 0.15rem;
-    }
-
-    .hero__lead {
-      margin-top: 0.9rem;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      padding-inline: 0.15rem;
-    }
-
-    .hero__actions {
-      margin-top: 1.35rem;
-      width: 100%;
-      flex-direction: column;
-    }
-
-    .btn {
-      width: 100%;
-      max-width: 20rem;
-    }
   }
 
   .btn--primary {
+    border-color: rgb(201 169 98 / 0.35);
     background: var(--color-accent-light);
-    border: 1px solid rgb(201 169 98 / 0.35);
     color: var(--color-accent);
   }
 
-  .btn--primary:hover {
-    background: rgb(201 169 98 / 0.2);
+  .btn:hover {
+    border-color: var(--color-accent);
   }
 
-  .btn--ghost {
+  .sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sections a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
     border: 1px solid var(--color-border);
-    color: var(--color-muted);
+    border-radius: var(--radius-lg);
     background: var(--color-surface);
+    text-decoration: none;
   }
 
-  .btn--ghost:hover {
-    color: var(--color-fg);
-    border-color: var(--color-fg);
+  .sections a:hover {
+    border-color: var(--color-accent);
   }
 
-  /* En móvil / sin rail: hero centrado en el viewport */
-  @media (max-width: 1099px) {
-    .page .section--pad {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .page .container {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+  .sections img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .sections strong {
+    padding: 0.75rem 1rem 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .sections span {
+    padding: 0.2rem 1rem 1rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
   }
 
   @media (min-width: 1100px) and (min-height: 560px) {
-    .page { flex: 1; display: flex; align-items: center; padding: 0; }
-    .page .container { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3vw; align-items: center; }
-    .hero { max-width: none; text-align: left; margin: 0; }
-    .hero__lead { margin-inline: 0; }
-    .hero__actions { justify-content: flex-start; }
-    .hero-nl { margin: 0; max-width: 28rem; }
+    .home {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: safe center;
+      gap: 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .sections {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 0;
+    }
+
+    .sections img {
+      aspect-ratio: auto;
+      height: clamp(8rem, 24vh, 15rem);
+    }
   }
 </style>

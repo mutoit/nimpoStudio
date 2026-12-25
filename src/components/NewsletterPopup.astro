@@ -1,0 +1,76 @@
+---
+/** Ventanita de avisos por email: una sola vez, tras decidir las cookies. */
+import NewsletterSignup from "./NewsletterSignup.astro";
+import type { Locale } from "../i18n/translations";
+import { useTranslations } from "../lib/locale";
+
+type Props = { lang?: Locale };
+const { lang = "es" } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<dialog class="nlp" data-nl-popup>
+  <form method="dialog">
+    <button class="nlp__x" aria-label={t("libClose")}>×</button>
+  </form>
+  <NewsletterSignup lang={lang} />
+</dialog>
+
+<script>
+  const SEEN = "nimpo_nl_seen";
+
+  function offer() {
+    const dialog = document.querySelector<HTMLDialogElement>("[data-nl-popup]");
+    try {
+      if (!dialog || dialog.open || localStorage.getItem(SEEN)) return;
+      // Sin respuesta a las cookies todavía: no se apilan dos avisos.
+      if (!localStorage.getItem("nimpo_consent")) return;
+      localStorage.setItem(SEEN, "1");
+    } catch {
+      return; // sin almacenamiento no se puede recordar: no molestar
+    }
+    dialog.showModal();
+  }
+
+  const later = () => window.setTimeout(offer, 1200);
+  later();
+  // En window y captura: el aviso de cookies corta la propagación en document.
+  window.addEventListener(
+    "click",
+    (ev) => {
+      const el = ev.target;
+      if (el instanceof Element && el.closest("[data-consent-accept], [data-consent-reject]")) later();
+    },
+    true,
+  );
+</script>
+
+<style>
+  .nlp {
+    width: min(28rem, calc(100vw - 2rem));
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-fg);
+    overflow: visible;
+  }
+
+  .nlp::backdrop {
+    background: rgb(0 0 0 / 0.65);
+  }
+
+  .nlp__x {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.5rem;
+    z-index: 1;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+</style>

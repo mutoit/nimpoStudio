@@ -485,7 +485,7 @@ const labels = {
   }
 
   @media (min-width: 1100px) and (min-height: 560px) {
-    .account.container { max-width: none; margin-block: auto; padding-block: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2vw; align-items: start; }
+    .account.container { max-width: var(--max-width); margin-block: auto; padding-block: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2vw; align-items: start; }
     .account .hero { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
     .account .banner { grid-column: 2 / -1; grid-row: 1; }
     .account [data-login], .account [data-panel] { grid-column: 2; grid-row: 2; margin: 0; }

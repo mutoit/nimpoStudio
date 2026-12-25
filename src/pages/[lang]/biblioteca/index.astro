@@ -13,7 +13,7 @@ const t = useTranslations(lang);
 ---
 
 <Layout title={t("libTitle")} description={t("libDesc")} lang={lang}>
-  <div class="container">
+  <div class="container library fill">
     <header class="hero">
       <p class="hero__eyebrow">{t("libEyebrow")}</p>
       <h1 class="hero__title">{t("libTitle")}</h1>
@@ -117,5 +117,24 @@ const t = useTranslations(lang);
     .hero__title { grid-column: 1; margin: 0; }
     .hero__desc { grid-column: 1; margin: 0.25rem 0 0; }
     .hero__protect { grid-column: 2; grid-row: 1 / span 2; margin: 0; max-width: none; }
+  }
+
+  /* Filtros a la izquierda y catálogo a la derecha: solo se desplaza el catálogo,
+     y los filtros al cargar no empujan la rejilla. */
+  @media (min-width: 1100px) and (min-height: 560px) {
+    .library { display: flex; flex-direction: column; }
+    .library > .hero { flex-shrink: 0; }
+    .library :global(.lb) { flex: 1; min-height: 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: 1.5rem; }
+    .library :global(.lb__bar) { grid-column: 1; grid-row: 1 / -1; min-height: 0; overflow: auto; margin: 0; padding-bottom: 1rem; }
+    .library :global(.lb__grid) { grid-column: 2; grid-row: 1; min-height: 0; overflow: auto; align-content: start; padding-bottom: 0.75rem; }
+    .library :global(.lb__more-wrap) { grid-column: 2; grid-row: 2; margin: 0.4rem 0; }
+  }
+
+  /* El catálogo llega después de pintar: los moods ocupan una fila de alto fijo
+     (no empujan la rejilla) y el pie queda bajo la pantalla (no salta). */
+  @media (max-width: 1099px), (max-height: 559px) {
+    .library { min-height: 100vh; }
+    .library :global(.lb__chips--wrap) { flex-wrap: nowrap; overflow-x: auto; min-height: 2.6rem; }
+    .library :global(.lb__chips--wrap > *) { flex-shrink: 0; }
   }
 </style>

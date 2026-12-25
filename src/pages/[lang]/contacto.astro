@@ -1,5 +1,6 @@
 ---
 import Layout from "../../components/Layout.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { site } from "../../lib/site";
 import type { Locale } from "../../i18n/translations";
 import { useTranslations } from "../../lib/locale";
@@ -51,6 +52,10 @@ const licenseMailto = `mailto:${site.email}?subject=${encodeURIComponent(
           </section>
         ) : null
       }
+    </div>
+
+    <div class="news">
+      <NewsletterSignup lang={lang} />
     </div>
   </div>
 </Layout>
@@ -112,6 +117,10 @@ const licenseMailto = `mailto:${site.email}?subject=${encodeURIComponent(
     text-decoration: underline;
   }
 
+  .news {
+    margin-top: 1.5rem;
+  }
+
   .cards {
     display: flex;
     flex-direction: column;
@@ -151,11 +160,11 @@ const licenseMailto = `mailto:${site.email}?subject=${encodeURIComponent(
   }
 
   @media (min-width: 1100px) and (min-height: 560px) {
-    .page { max-width: none; margin-block: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3vw; align-content: center; align-items: stretch; }
+    .page { max-width: var(--max-width); margin-block: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3vw; align-content: center; align-items: stretch; }
     .eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
     .title { grid-column: 1; grid-row: 2; align-self: start; }
     .license-note { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-    .cards { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
-    .card { flex: 1; }
+    .cards { grid-column: 2; grid-row: 3; margin: 1rem 0 0; }
+    .news { grid-column: 3; grid-row: 1 / span 3; margin: 0; align-self: center; }
   }
 </style>

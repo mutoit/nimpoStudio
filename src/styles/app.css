@@ -1,8 +1,14 @@
 /* Web pública a todo el ancho y, en escritorio, encajada en la pantalla.
    Si algo no cabe, se desplaza dentro de <main>: nada queda cortado.
    En pantallas estrechas o bajas la página se desplaza como siempre. */
+/* Un solo marco centrado para cabecera, contenido y pie: horizontal, pero sin
+   estirarse hasta los extremos en pantallas muy anchas. */
 body.app {
-  --max-width: 100%;
+  --max-width: 86rem;
+}
+
+html[data-ui-size="l"] body.app {
+  --max-width: 80rem;
 }
 
 @media (min-width: 1100px) and (min-height: 560px) {
@@ -25,6 +31,8 @@ body.app {
   :where(body.app > .main > *) {
     flex-shrink: 0;
     width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
   }
 
   body.app > .main > .fill {
@@ -32,7 +40,7 @@ body.app {
     min-height: 0;
   }
 
-  body.app > footer {
+  body.app > footer.footer {
     padding-block: 0.45rem;
   }
 

@@ -130,7 +130,8 @@
     flex: 1;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr) 20rem;
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: minmax(0, min(100%, 40rem));
+    align-content: center;
     align-items: stretch;
     padding-inline: 1.5rem;
   }

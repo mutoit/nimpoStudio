@@ -55,9 +55,9 @@ const { title, subtitle, tabs, back, prev, next } = Astro.props;
 </script>
 
 <style is:global>
-  .chapters { font-size: clamp(0.78rem, min(1.05vw, 1.85vh), 1.3rem); line-height: 1.6; }
+  .chapters { font-size: clamp(0.85rem, 2vh, 1.2rem); line-height: 1.6; }
   .chapters h1, .chapters h2, .chapters blockquote { font-family: var(--font-display); font-weight: 600; }
-  .chapters aside { display: flex; flex-direction: column; gap: 0.1rem; padding: 2vh 1.4vw; min-height: 0; overflow: auto; }
+  .chapters aside { display: flex; flex-direction: column; gap: 0.1rem; padding: 2vh 1.2rem; min-height: 0; overflow: auto; }
   .chapters .back { color: var(--color-muted); text-decoration: none; font-size: 0.8em; }
   .chapters h1 { margin: 0.3em 0 0.2em; font-size: 2.4em; line-height: 1; }
   .chapters .sub { margin: 0 0 2vh; color: var(--color-muted); font-size: 0.85em; }
@@ -75,20 +75,20 @@ const { title, subtitle, tabs, back, prev, next } = Astro.props;
   .chapters .pics img { width: 100%; height: 100%; object-fit: contain; }
 
   @media (min-width: 1100px) and (min-height: 560px) {
-    .chapters { display: grid; grid-template-columns: minmax(13rem, 17vw) minmax(0, 1fr); }
+    .chapters { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 4fr); }
     .chapters aside { border-right: 1px solid var(--color-border); }
     .chapters nav { display: flex; flex-direction: column; }
     .chapters nav button, .chapters .step button { font: inherit; background: none; color: var(--color-muted); cursor: pointer; }
     .chapters nav button { border: 0; border-left: 2px solid transparent; padding: 0.3em 0.8em; text-align: left; }
     .chapters nav button:hover, .chapters .step button:hover { color: var(--color-fg); }
     .chapters nav button[aria-current="true"] { color: var(--color-accent); border-color: var(--color-accent); background: var(--color-accent-light); }
-    .chapters .step { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 1vh; }
-    .chapters .step button { flex: 1; padding: 0.3em; border: 1px solid var(--color-border); border-radius: var(--radius); }
+    .chapters .step { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 1vh; }
+    .chapters .step button { flex: 1; white-space: nowrap; padding: 0.3em 0.5em; border: 1px solid var(--color-border); border-radius: var(--radius); }
     .chapters .stage { min-height: 0; min-width: 0; }
-    .chapters article { display: none; height: 100%; padding: 0; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); grid-template-rows: minmax(0, 1fr); }
+    .chapters article { display: none; height: 100%; padding: 0; grid-template-columns: minmax(20rem, 2fr) minmax(0, 3fr); grid-template-rows: minmax(0, 1fr); }
     .chapters article.on { display: grid; }
-    .chapters .txt { align-self: center; max-height: 100%; min-height: 0; overflow: auto; padding: 2vh 2.2vw; }
-    .chapters .pics { grid-auto-rows: minmax(0, 1fr); gap: 1.5vh; min-height: 0; min-width: 0; padding: 2vh 1.2vw; }
+    .chapters .txt { align-self: center; max-height: 100%; min-height: 0; overflow: auto; padding: 2vh 2rem; }
+    .chapters .pics { grid-auto-rows: minmax(0, 1fr); gap: 1.5vh; min-height: 0; min-width: 0; padding: 2vh 1rem; }
     .chapters .pics--all { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

@@ -7,8 +7,29 @@ body.app {
   --max-width: 86rem;
 }
 
+html[data-ui-size="s"] body.app {
+  --max-width: 90rem;
+}
+
 html[data-ui-size="l"] body.app {
   --max-width: 80rem;
+}
+
+/* En escritorio el tamaño base sigue a la ventana (ancho y alto), así que un
+   portátil, un 1080p, un 1440p, un ultrapanorámico o un 4K ven la misma
+   composición a su escala. S · M · L multiplican esa base. */
+@media (min-width: 1100px) and (min-height: 560px) {
+  html:has(> body.app) {
+    font-size: calc(clamp(14px, min(0.45vw + 7.3px, 1vh + 8px), 28px) * var(--ui-scale));
+  }
+
+  html[data-ui-size="s"]:has(> body.app) {
+    --ui-scale: 0.88;
+  }
+
+  html[data-ui-size="l"]:has(> body.app) {
+    --ui-scale: 1.15;
+  }
 }
 
 @media (min-width: 1100px) and (min-height: 560px) {
@@ -50,12 +71,5 @@ html[data-ui-size="l"] body.app {
 
   body.app > footer > .container {
     justify-content: center;
-  }
-}
-
-/* Ventanas bajas (portátil pequeño): letra algo menor para que siga cabiendo. */
-@media (min-width: 1100px) and (min-height: 560px) and (max-height: 700px) {
-  html[data-ui-size="m"] {
-    font-size: 14.4px;
   }
 }

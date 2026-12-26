@@ -5,7 +5,7 @@
     "status": "dev",
     "genre": "Aventura espacial en 2D: pilotaje, supervivencia, combate, comercio y misterio. Un jugador.",
     "tagline": "Aquí las catástrofes son cosa de todos los días. Lo que acabas de encontrar, no.",
-    "summary": "Ismael trabaja en uno de los rincones más peligrosos del espacio, entre piratas, un agujero negro y tormentas más grandes que planetas. Para él es un día cualquiera. Hasta que da con el rastro de Lao, un científico que no debería haber existido, y descubre que no es el único que lo busca.",
+    "summary": "En el mundo de Tarsis vives la vida de un trabajador: pasas los días recolectando, peleando y riendo con tus compañeros, y aguantando el sarcasmo de tu jefe. La vida parece llevar un ritmo tranquilo, pero no para tu hija, Vera, a quien le encanta la aventura y tiene una curiosidad sin límites. Un día, buscando chatarra perdida, Vera consigue un artefacto que no le resulta nada familiar. Con la emoción de volver a casa a inspeccionarlo, no se da cuenta y acaba en medio de una trifulca de bandas que la lleva a perder el control de su nave y caer en una corriente espacial que la acerca al fin de su vida. Por suerte, papá llega antes. Pero parece que el verdadero peligro, y la verdadera aventura, están en ese artefacto.\n\nTú decides cómo jugar: como un solitario del espacio que prefiere pasar las horas explorando allí donde otros no se atreven, con la belleza de toda la galaxia como cuadro de fondo; como un trabajador que cumple sus horas, o como un padre que acompaña a su hija en la búsqueda de algo que ni siquiera saben qué significa.",
     "data": [
       [
         "Plataforma",
@@ -37,9 +37,9 @@
       "/images/juegos/tarsis/10.jpg"
     ],
     "story": [
-      "Ismael se gana la vida sacando mineral del espacio con una nave vieja y muchas deudas. A su alrededor todo es descomunal: tormentas en las que cabe un planeta entero, grietas que deforman el espacio, un agujero negro que no suelta lo que atrapa. Él ya ni levanta la vista. Es su trabajo.",
-      "Lo que no es normal es lo que encuentra al seguir las rutas del antiguo dueño de su nave, que un día no volvió: el rastro del doctor Lao, un científico que viajó más lejos que nadie. Todo indica que vivió antes que la primera ciudad. Y sus mapas muestran un cielo que no es este.",
-      "¿Quién era Lao? ¿De dónde venía? ¿Qué estaba buscando? Para saberlo, Ismael tendrá que entrar donde nadie se atreve y volver a hablar con su hija, Vera, la única capaz de entender lo que Lao dejó. Hay más gente detrás de ese secreto, y lleva mucho más tiempo buscándolo."
+      "Te ganas la vida sacando mineral del espacio. A tu alrededor todo es descomunal: tormentas en las que cabe un planeta entero, grietas que deforman el espacio, un agujero negro que no suelta lo que atrapa. Tú ya ni levantas la vista. Es tu trabajo.",
+      "Lo que no es normal es lo que Vera ha traído a casa. No sabéis qué es ese artefacto ni para qué sirve, y ella no piensa dejarlo en un cajón.",
+      "Para averiguarlo tendréis que ir donde nadie se atreve, sin saber lo que os espera al otro lado."
     ],
     "finds": [
       [
@@ -82,18 +82,18 @@
       ],
       [
         "Avanza en la historia",
-        "Cuanto mejor es tu nave, más lejos llegas tras el rastro de Lao."
+        "Cuanto mejor es tu nave, más lejos llegas en busca de respuestas sobre el artefacto."
       ]
     ],
     "i18n": {
       "en": {
         "tagline": "Around here, catastrophes happen every day. What you have just found doesn't.",
         "genre": "2D space adventure: piloting, survival, combat, trading and mystery. Single player.",
-        "summary": "Ismael works in one of the most dangerous corners of space, among pirates, a black hole and storms bigger than planets. To him it is just another day. Until he comes across the trail of Lao, a scientist who should never have existed, and finds out he is not the only one looking for it.",
+        "summary": "In the world of Tarsis you live the life of a working man: you spend your days gathering, fighting and laughing with your workmates, and putting up with your boss's sarcasm. Life seems to move at a quiet pace, but not for your daughter, Vera, who loves adventure and whose curiosity has no limits. One day, while hunting for lost scrap, Vera gets hold of an artefact unlike anything she knows. Eager to get home and examine it, she fails to notice where she is heading and ends up in the middle of a gang brawl that makes her lose control of her ship and fall into a space current that brings her close to the end of her life. Luckily, Dad gets there first. But it seems the real danger, and the real adventure, lie in that artefact.\n\nYou decide how to play: as a loner in space who would rather spend the hours exploring where others don't dare to go, with the beauty of the whole galaxy as a backdrop; as a worker who puts in his hours; or as a father who joins his daughter in the search for something neither of them even understands.",
         "story": [
-          "Ismael makes a living mining space with an old ship and a lot of debt. Everything around him is colossal: storms big enough to hold a whole planet, rifts that bend space, a black hole that never lets go of what it catches. He doesn't even look up any more. It's his job.",
-          "What isn't normal is what he finds when he follows the routes of his ship's previous owner, who one day never came back: the trail of Doctor Lao, a scientist who travelled farther than anyone. Everything suggests he lived before the first city. And his maps show a sky that is not this one.",
-          "Who was Lao? Where did he come from? What was he looking for? To find out, Ismael will have to go where no one dares and speak again to his daughter, Vera, the only one able to understand what Lao left behind. Others are after that secret, and they have been searching for it far longer."
+          "You make a living pulling minerals out of space. Everything around you is enormous: storms big enough to hold a whole planet, rifts that bend space, a black hole that never lets go of what it catches. You don't even look up any more. It's your job.",
+          "What isn't normal is what Vera has brought home. You don't know what that artefact is or what it's for, and she has no intention of leaving it in a drawer.",
+          "To find out, you will both have to go where nobody dares, not knowing what is waiting on the other side."
         ],
         "finds": [
           [
@@ -136,7 +136,7 @@
           ],
           [
             "Advance the story",
-            "The better your ship, the farther you can follow Lao's trail."
+            "The better your ship, the further you can go in search of answers about the artefact."
           ]
         ],
         "data": [
@@ -161,11 +161,11 @@
       "fr": {
         "tagline": "Ici, les catastrophes sont quotidiennes. Ce que vous venez de trouver, non.",
         "genre": "Aventure spatiale en 2D : pilotage, survie, combat, commerce et mystère. Un joueur.",
-        "summary": "Ismael travaille dans l'un des recoins les plus dangereux de l'espace, entre pirates, trou noir et tempêtes plus grandes que des planètes. Pour lui, c'est un jour comme un autre. Jusqu'à ce qu'il tombe sur la trace de Lao, un scientifique qui n'aurait pas dû exister, et découvre qu'il n'est pas le seul à la chercher.",
+        "summary": "Dans le monde de Tarsis, vous vivez la vie d'un travailleur : vous passez vos journées à récolter, à vous battre et à rire avec vos collègues, et à supporter les sarcasmes de votre chef. La vie semble suivre un rythme paisible, mais pas pour votre fille, Vera, qui adore l'aventure et dont la curiosité n'a pas de limites. Un jour, en cherchant de la ferraille perdue, Vera met la main sur un artefact qui ne ressemble à rien de ce qu'elle connaît. Pressée de rentrer pour l'examiner, elle ne se rend compte de rien et se retrouve au milieu d'une bagarre entre bandes qui lui fait perdre le contrôle de son vaisseau et tomber dans un courant spatial qui l'approche de la fin de sa vie. Heureusement, papa arrive à temps. Mais il semble que le véritable danger, et la véritable aventure, soient dans cet artefact.\n\nÀ vous de décider comment jouer : en solitaire de l'espace qui préfère passer des heures à explorer là où les autres n'osent pas aller, avec la beauté de toute la galaxie en toile de fond ; en travailleur qui fait ses heures ; ou en père qui accompagne sa fille à la recherche de quelque chose dont ils ignorent même le sens.",
         "story": [
-          "Ismael gagne sa vie en extrayant du minerai dans l'espace avec un vieux vaisseau et beaucoup de dettes. Autour de lui, tout est démesuré : des tempêtes qui contiendraient une planète entière, des failles qui déforment l'espace, un trou noir qui ne lâche pas ce qu'il attrape. Il ne lève même plus les yeux. C'est son métier.",
-          "Ce qui n'est pas normal, c'est ce qu'il trouve en suivant les routes de l'ancien propriétaire de son vaisseau, qui un jour n'est pas revenu : la trace du docteur Lao, un scientifique qui est allé plus loin que personne. Tout indique qu'il a vécu avant la première ville. Et ses cartes montrent un ciel qui n'est pas celui-ci.",
-          "Qui était Lao ? D'où venait-il ? Que cherchait-il ? Pour le savoir, Ismael devra entrer là où personne n'ose aller et reparler à sa fille, Vera, la seule capable de comprendre ce que Lao a laissé. D'autres sont derrière ce secret, et le cherchent depuis bien plus longtemps."
+          "Vous gagnez votre vie en arrachant du minerai à l'espace. Autour de vous, tout est démesuré : des tempêtes capables de contenir une planète entière, des failles qui déforment l'espace, un trou noir qui ne lâche pas ce qu'il attrape. Vous ne levez même plus les yeux. C'est votre travail.",
+          "Ce qui n'est pas normal, c'est ce que Vera a rapporté à la maison. Vous ne savez ni ce qu'est cet artefact ni à quoi il sert, et elle n'a aucune intention de le laisser au fond d'un tiroir.",
+          "Pour le découvrir, vous devrez aller là où personne n'ose, sans savoir ce qui vous attend de l'autre côté."
         ],
         "finds": [
           [
@@ -208,7 +208,7 @@
           ],
           [
             "Avancez dans l'histoire",
-            "Meilleur est votre vaisseau, plus loin vous suivez la trace de Lao."
+            "Plus votre vaisseau est bon, plus vous allez loin à la recherche de réponses sur l'artefact."
           ]
         ],
         "data": [

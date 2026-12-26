@@ -38,11 +38,11 @@ const L = {
       <a class="cta" href={localizePath("/contacto", lang)}>{L.ask}</a>
     </Fragment>
 
-    <article data-chapter class="on">
+    <article data-chapter class="on long">
       <div class="txt">
         <h2>{L.idea}</h2>
         <p class="lead">{game.tagline}</p>
-        <p>{game.summary}</p>
+        {game.summary.split("\n\n").map((p) => <p>{p}</p>)}
       </div>
       <div class="pics"><a href={game.cover} data-lightbox="idea"><img src={game.cover} alt={game.title} /></a></div>
     </article>
@@ -50,7 +50,7 @@ const L = {
       <div class="txt"><h2>{L.story}</h2>{game.story.map((p) => <p>{p}</p>)}</div>
       <div class="pics"><a href={game.gallery[7]} data-lightbox="story"><img src={game.gallery[7]} alt={game.title} /></a></div>
     </article>
-    <article data-chapter>
+    <article data-chapter class="long">
       <div class="txt"><h2>{L.finds}</h2><ul>{game.finds.map(([h, d]) => <li><strong>{h}.</strong> {d}</li>)}</ul></div>
       <div class="pics"><a href={game.gallery[0]} data-lightbox="finds"><img src={game.gallery[0]} alt={game.title} /></a></div>
     </article>

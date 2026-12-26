@@ -87,6 +87,9 @@ const { title, subtitle, tabs, back, prev, next } = Astro.props;
     .chapters .stage { min-height: 0; min-width: 0; }
     .chapters article { display: none; height: 100%; padding: 0; grid-template-columns: minmax(20rem, 2fr) minmax(0, 3fr); grid-template-rows: minmax(0, 1fr); }
     .chapters article.on { display: grid; }
+    /* Apartados con mucho texto: media pantalla para leer, media para la imagen. */
+    .chapters article.long { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .chapters article.long .txt { line-height: 1.45; font-size: 0.95em; }
     .chapters .txt { align-self: center; max-height: 100%; min-height: 0; overflow: auto; padding: 2vh 2rem; }
     .chapters .pics { grid-auto-rows: minmax(0, 1fr); gap: 1.5vh; min-height: 0; min-width: 0; padding: 2vh 1rem; }
     .chapters .pics--all { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
